@@ -13,6 +13,7 @@
   now reports file copies when `destdir` is supplied.
 - [`try_rstudiothemes()`](https://dieghernan.github.io/rstudiothemes/dev/reference/rstudiothemes-actions.md)
   shows keyboard instructions only when the preview waits for input.
+- Added `"Bootstrap Light"` and `"Bootstrap Dark"` by Bootstrap.
 
 ## rstudiothemes 1.2.0
 

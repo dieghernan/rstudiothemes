@@ -18,7 +18,7 @@ To install all bundled **RStudio** themes:
 
 install_rstudiothemes()
 
-#> ✔ Installed 38 themes
+#> ✔ Installed 40 themes
 #> ℹ Use `rstudiothemes::list_rstudiothemes()` to list installed themes.
 #> ℹ Use `rstudiothemes::try_rstudiothemes()` to preview installed themes.
 ```
@@ -33,23 +33,24 @@ To list the themes available in the package:
 list_rstudiothemes(list_installed = FALSE)
 #>  [1] "Andromeda"                  "ayu Dark"                  
 #>  [3] "ayu Light"                  "Barbie Theme"              
-#>  [5] "Bluloco Light"              "Catppuccin Latte"          
-#>  [7] "Catppuccin Mocha"           "cobalt2"                   
-#>  [9] "CRAN"                       "Dracula2025"               
-#> [11] "GitHub Dark"                "GitHub Light"              
-#> [13] "JellyFish Theme"            "Matcha"                    
-#> [15] "Matrix"                     "Night Owl"                 
-#> [17] "Night Owl Light"            "Nord"                      
-#> [19] "OKSolar Dark"               "OKSolar Light"             
-#> [21] "OKSolar Sky"                "One Dark Pro"              
-#> [23] "Overflow Dark"              "Overflow Light"            
-#> [25] "Panda Syntax"               "Positron Dark"             
-#> [27] "Positron Light"             "Selenized Dark"            
-#> [29] "Selenized Light"            "Skeletor Syntax"           
-#> [31] "SynthWave 84"               "Tokyo Night Light"         
-#> [33] "Tokyo Night Storm"          "Tokyo Night"               
-#> [35] "VSCode Dark"                "VSCode Light"              
-#> [37] "Winter is Coming Dark Blue" "Winter is Coming Light"
+#>  [5] "Bluloco Light"              "Bootstrap Dark"            
+#>  [7] "Bootstrap Light"            "Catppuccin Latte"          
+#>  [9] "Catppuccin Mocha"           "cobalt2"                   
+#> [11] "CRAN"                       "Dracula2025"               
+#> [13] "GitHub Dark"                "GitHub Light"              
+#> [15] "JellyFish Theme"            "Matcha"                    
+#> [17] "Matrix"                     "Night Owl"                 
+#> [19] "Night Owl Light"            "Nord"                      
+#> [21] "OKSolar Dark"               "OKSolar Light"             
+#> [23] "OKSolar Sky"                "One Dark Pro"              
+#> [25] "Overflow Dark"              "Overflow Light"            
+#> [27] "Panda Syntax"               "Positron Dark"             
+#> [29] "Positron Light"             "Selenized Dark"            
+#> [31] "Selenized Light"            "Skeletor Syntax"           
+#> [33] "SynthWave 84"               "Tokyo Night Light"         
+#> [35] "Tokyo Night Storm"          "Tokyo Night"               
+#> [37] "VSCode Dark"                "VSCode Light"              
+#> [39] "Winter is Coming Dark Blue" "Winter is Coming Light"
 ```
 
 ## Preview themes

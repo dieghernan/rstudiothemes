@@ -61,6 +61,20 @@ editor.](screenshots/blulocolight.png)](https://dieghernan.github.io/rstudiothem
 
 Bluloco Light
 
+[![RStudio screenshot with the Bootstrap Dark theme applied to the
+editor, console and surrounding panes. R code illustrates syntax
+highlighting in the
+editor.](screenshots/bootstrapdark.png)](https://dieghernan.github.io/rstudiothemes/dev/articles/screenshots/bootstrapdark.png)
+
+Bootstrap Dark
+
+[![RStudio screenshot with the Bootstrap Light theme applied to the
+editor, console and surrounding panes. R code illustrates syntax
+highlighting in the
+editor.](screenshots/bootstraplight.png)](https://dieghernan.github.io/rstudiothemes/dev/articles/screenshots/bootstraplight.png)
+
+Bootstrap Light
+
 [![RStudio screenshot with the Catppuccin Latte theme applied to the
 editor, console and surrounding panes. R code illustrates syntax
 highlighting in the
@@ -326,6 +340,10 @@ ayu Light
 Barbie Theme
 
 Bluloco Light
+
+Bootstrap Dark
+
+Bootstrap Light
 
 Catppuccin Latte
 
