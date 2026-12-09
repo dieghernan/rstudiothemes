@@ -4,6 +4,8 @@
   License).
 - [Bluloco Light Theme](https://github.com/uloco/theme-bluloco-light) by Umut
   Topuzoglu (GNU Lesser General Public License version 3).
+- Bootstrap Light and Dark Themes by [Bootstrap](https://getbootstrap.com/) (MIT
+  License).
 - Catppuccin Theme by [Catppuccin](https://catppuccin.com/) (MIT License).
 - Cobalt2 Theme by Wes Bos (MIT License).
 - CRAN Theme by dieghernan, based on the **CRAN** (**R Project**) website theme

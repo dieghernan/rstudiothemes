@@ -92,6 +92,25 @@ add_theme_notice(
   )
 )
 
+
+# Bootstrap (build) -----
+source("./data-raw/compile_bootstrap.R")
+dd <- convert_to_rstudio_theme(
+  "data-raw/vscode_themes/bootstrap-dark.json",
+  "inst/rsthemes/Bootstrap_Dark.rstheme",
+  apply = TRUE,
+  force = TRUE,
+  output_style = "compact"
+)
+
+dd <- convert_to_rstudio_theme(
+  "data-raw/vscode_themes/bootstrap-light.json",
+  "inst/rsthemes/Bootstrap_Light.rstheme",
+  apply = TRUE,
+  force = TRUE,
+  output_style = "compact"
+)
+
 # Catppuccin (build) -----
 source("./data-raw/compile_catppucin.R")
 dd <- convert_to_rstudio_theme(

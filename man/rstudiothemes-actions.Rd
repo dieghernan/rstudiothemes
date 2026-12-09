@@ -88,6 +88,8 @@ editor themes:
 License).
 \item \href{https://github.com/uloco/theme-bluloco-light}{Bluloco Light Theme} by Umut
 Topuzoglu (GNU Lesser General Public License version 3).
+\item Bootstrap Light and Dark Themes by \href{https://getbootstrap.com/}{Bootstrap} (MIT
+License).
 \item Catppuccin Theme by \href{https://catppuccin.com/}{Catppuccin} (MIT License).
 \item Cobalt2 Theme by Wes Bos (MIT License).
 \item CRAN Theme by dieghernan, based on the \strong{CRAN} (\strong{R Project}) website theme
