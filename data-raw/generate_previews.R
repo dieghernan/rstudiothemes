@@ -129,6 +129,10 @@ generate_previews <- function(themes = NULL, overwrite = FALSE) {
 
   schedule(function() {
     rstudioapi::documentOpen(example, line = 1L, col = 1L)
+    rstudioapi::setSelectionRanges(rstudioapi::document_range(
+      rstudioapi::document_position(5, 1),
+      rstudioapi::document_position(16, 1)
+    ))
     apply_theme(1L)
   })
   invisible(NULL)
