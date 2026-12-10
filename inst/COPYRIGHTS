@@ -49,6 +49,12 @@ Additional license: The standalone theme archive also includes GPL-3, whose
  terms are incorporated by LGPL-3. The installed R distribution provides its
  standard GPL-3 text under share/licenses/GPL-3.
 
+Files: rsthemes/Bootstrap_Dark.rstheme, rsthemes/Bootstrap_Light.rstheme
+Upstream: Bootstrap for Visual Studio Code
+Copyright: Copyright (c) 2025 The Pierre Computer Company
+License: MIT
+License file: licenses/Bootstrap-LICENSE
+
 Files: rsthemes/Catppuccin_Latte.rstheme,
  rsthemes/Catppuccin_Mocha.rstheme
 Upstream: Catppuccin for Visual Studio Code

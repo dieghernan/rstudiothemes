@@ -118,25 +118,10 @@ for (i in seq_along(themes)) {
 <div class="callout-body-container callout-body">
 ```
 
-Previews may look different on your device. The screenshots use this setup:
-
-**RStudio** version
-
-```         
-RStudio 2026.08.1+195 "Yellow Yarrow" 
-
-Release (8d474bc4cfad0e317095cd171e8ef44db6887068, 2026-08-14) for windows
-Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)
-RStudio/2026.08.1+195 
-Chrome/148.0.7778.280 
-Electron/42.7.1 
-Safari/537.36, 
-Quarto 1.10.18 (C:/Users/diego/AppData/Local/Programs/Quarto/bin/quarto.exe)
-```
-
-**Code font**
-
-Fira Code: <https://fonts.google.com/specimen/Fira+Code>.
+The 1,920 × 974 screenshots were captured in **RStudio** 2026.11.0+203 on
+Windows. Every theme shows the same **R** script in the
+[Fira Code](https://fonts.google.com/specimen/Fira+Code) font. Previews may
+look different on your device.
 
 ::: {#fig-opts}
 ![](rstudiooptions.png){.nolightbox alt="RStudio Code options on the Display tab. Line numbers, whitespace characters and R function call highlighting are enabled, with the margin at column 80 and gray indentation guides."

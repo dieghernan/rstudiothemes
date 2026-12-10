@@ -12,6 +12,7 @@ distributed with this package.
 | `Ayu_Dark.rstheme`, `Ayu_Light.rstheme` | [Ayu for Visual Studio Code](https://github.com/ayu-theme/vscode-ayu) | [MIT](Ayu-LICENSE) |
 | `Barbie_Theme.rstheme` | [Barbie Theme](https://github.com/mihtoa/barbie-theme) | [MIT](Barbie-Theme-LICENSE) |
 | `Bluloco_Light.rstheme` | [Bluloco Light](https://github.com/uloco/theme-bluloco-light) | [LGPL-3.0](Bluloco-Light-LICENSE) |
+| `Bootstrap_Dark.rstheme`, `Bootstrap_Light.rstheme` | [Bootstrap for Visual Studio Code](https://github.com/twbs/bootstrap-vscode-theme) | [MIT](Bootstrap-LICENSE) |
 | `Catppuccin_Latte.rstheme`, `Catppuccin_Mocha.rstheme` | [Catppuccin for Visual Studio Code](https://github.com/catppuccin/vscode) | [MIT](Catppuccin-LICENSE) |
 | `Cobalt2.rstheme` | [Cobalt2](https://github.com/wesbos/cobalt2-vscode) | [MIT](Cobalt2-LICENSE) |
 | `CRAN.rstheme` | [pretty-themes](https://github.com/dieghernan/pretty-themes) | [MIT](CRAN-Theme-LICENSE) |
@@ -34,10 +35,10 @@ distributed with this package.
 | `VSCode_Dark.rstheme`, `VSCode_Light.rstheme` | [Visual Studio Code](https://github.com/microsoft/vscode) | [MIT](VSCode-LICENSE) |
 | `Winter_is_Coming_Dark_Blue.rstheme`, `Winter_is_Coming_Light.rstheme` | [Winter is Coming](https://github.com/johnpapa/vscode-winteriscoming) | [MIT](Winter-is-Coming-LICENSE) |
 
-The license files are verbatim copies retrieved from the upstream repositories
-on August 28, 2026. The Panda Syntax repository and its published Visual Studio
-Code extension did not contain a license file or declare a license in
-`package.json` on that date.
+The license files are verbatim copies from the upstream repositories. The Panda
+Syntax repository and its published Visual Studio Code extension did not contain
+a license file or declare a license in
+`package.json` when checked on August 28, 2026.
 
 The rstudiothemes MIT license applies to the original Positron-inspired themes;
 it is not an upstream license retrieved from the Positron project.
