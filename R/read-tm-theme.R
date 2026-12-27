@@ -4,11 +4,17 @@
 #' Read a `.tmTheme` XML file representing a **TextMate** or **Sublime Text**
 #' theme.
 #'
+#' @details
+#' The file must define the `background`, `caret`, `foreground`, `invisibles`,
+#' `lineHighlight` and `selection` settings. Otherwise, this function throws an
+#' error.
+#'
 #' @param path Path or URL to a **TextMate** theme file in `.tmTheme` format.
 #'
 #' @returns
 #' A [tibble][tibble::tbl_df] containing the theme metadata, color settings
-#' and token scopes.
+#' and token scopes. Its main columns are `section`, `name`, `scope`, `value`,
+#' `foreground`, `background` and `fontStyle`.
 #'
 #' @seealso [convert_tm_to_vs_theme()] and [convert_to_rstudio_theme()] to
 #'   convert **TextMate** themes.
@@ -49,7 +55,7 @@ read_tm_theme <- function(path) {
 
   tm <- rapply(tm, col2hex, how = "list")
 
-  # Remove trailing and repeated whitespace.
+  # Trim surrounding whitespace and collapse repeated spaces.
   tm <- rapply(tm, normalize_theme_text, how = "list")
 
   # 1. High-level inputs ----
@@ -65,7 +71,7 @@ read_tm_theme <- function(path) {
   hl_keys <- hl_keys[!hl_keys == "settings"]
   hl_values <- unlist(highlev[names(highlev) == "string"])
 
-  # Ensure the same length.
+  # Truncate keys and values to the shorter length.
   l_merged <- seq_len(min(length(hl_keys), length(hl_values)))
 
   top_df <- dplyr::tibble(
@@ -96,7 +102,7 @@ read_tm_theme <- function(path) {
   sett_keys <- unlist(settings_list[names(settings_list) == "key"])
   sett_values <- unlist(settings_list[names(settings_list) == "string"])
 
-  # Ensure a matching length.
+  # Truncate keys and values to the shorter length.
   l_set_merged <- seq_len(min(length(sett_keys), length(sett_values)))
 
   settings_df <- dplyr::tibble(
@@ -146,7 +152,7 @@ read_tm_theme <- function(path) {
     })
     tok_values <- unlist(tok_values)
 
-    # Ensure a matching length.
+    # Truncate keys and values to the shorter length.
     t_set_merged <- seq_len(min(length(tok_keys), length(tok_values)))
     tok_keys <- tok_keys[t_set_merged]
     tok_values <- tok_values[t_set_merged]
@@ -186,7 +192,7 @@ read_tm_theme <- function(path) {
   # Combine all data frames.
   final_df <- dplyr::bind_rows(top_df, settings_df, token_df)
 
-  # Add missing columns if they do not exist.
+  # Add missing columns.
   if (!"background" %in% names(final_df)) {
     final_df$background <- NA
   }
@@ -217,7 +223,7 @@ read_tm_theme <- function(path) {
   final_df[final_df == ""] <- NA
   # jarl-ignore-end nzchar
 
-  # Filter out rows with no style information.
+  # Drop rows with no value or style information.
   undef <- is.na(final_df$value) &
     is.na(final_df$foreground) &
     is.na(final_df$background) &

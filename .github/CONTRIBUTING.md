@@ -20,7 +20,7 @@ If you want to make a bigger change, first file an issue and make sure someone
 from the team agrees that it is needed. If you have found a bug, file an issue
 that illustrates it with a minimal
 [**reprex**](https://www.tidyverse.org/help/#reprex). This will also help you
-write a unit test, if needed. See our guide on
+write a unit test, if needed. See the **tidyverse** guide on
 [how to create a great issue](https://code-review.tidyverse.org/issues/) for
 more advice.
 
@@ -29,17 +29,20 @@ more advice.
 - Fork the package and clone it onto your computer. If you have not done this
   before, use
   `usethis::create_from_github("dieghernan/rstudiothemes", fork = TRUE)`.
-- Install all development dependencies with `devtools::install_dev_deps()`, then
-  make sure the package passes `R CMD check` by running `devtools::check()`. If
-  `R CMD check` does not pass cleanly, ask for help before continuing.
+- Install all development dependencies with `pak::local_install_dev_deps()`,
+  then make sure the package passes `R CMD check` by running
+  `devtools::check()`. If `R CMD check` does not pass cleanly, ask for help
+  before continuing.
 - Create a Git branch for your pull request (PR). Use
   `usethis::pr_init("brief-description-of-change")`.
 - Make your changes, commit them to Git, then create a PR by running
   `usethis::pr_push()` and following the prompts in your browser. The PR title
   should briefly describe the change. The PR body should contain
   `Fixes #issue-number`.
-- For user-facing changes, add a bullet to the top of `NEWS.md`, just below the
-  first heading. Follow the style at <https://style.tidyverse.org/news.html>.
+- For user-facing changes, add a bullet under the first heading of `NEWS.md`.
+  Put bullets that do not mention a function first, then order the rest
+  alphabetically by function name. Follow the style at
+  <https://style.tidyverse.org/news.html>.
 
 ### Code style
 

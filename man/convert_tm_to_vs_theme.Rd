@@ -42,6 +42,10 @@ equivalent \strong{Visual Studio Code} or \strong{Positron} theme file (\code{.j
 \code{convert_tm_to_positron_theme()} is an alias for
 \code{convert_tm_to_vs_theme()}.
 }
+\details{
+The theme type is taken from the \code{semanticClass} value in the input file.
+Themes whose class does not contain \code{dark} are treated as light.
+}
 \examples{
 tmtheme <- system.file("ext/test.tmTheme",
   package = "rstudiothemes"

@@ -1,7 +1,7 @@
 #' Convert a theme file to **RStudio**
 #'
 #' @description
-#' Convert a `.tmTheme` or `.json` file that defines a **TextMate** or
+#' Convert a `.tmTheme` or `.json` file that defines a **TextMate**,
 #' **Visual Studio Code** or **Positron** theme and write the equivalent
 #' **RStudio** theme file (`.rstheme`).
 #'
@@ -37,12 +37,15 @@
 #'
 #' @param path Path or URL to a **TextMate** theme file (`.tmTheme` format) or a
 #'   **Visual Studio Code** or **Positron** theme file (`.json` format).
-#' @param use_italics Logical. Use italics in the resulting theme. Defaults to
-#'   `TRUE`, although some themes may look better without italics.
-#' @inheritParams rstudioapi::addTheme force
+#' @param use_italics Logical. If `TRUE` (default), keep the italics that the
+#'   source theme defines for code. If `FALSE`, remove them, since some themes
+#'   may look better without italics.
+#' @param force Logical. If `TRUE`, install the theme and overwrite an installed
+#'   theme with the same name. Defaults to `FALSE`.
 #' @inheritParams sass::sass_options output_style
 #' @inheritParams convert_vs_to_tm_theme outfile name
-#' @param apply Logical. Apply the theme with [rstudioapi::applyTheme()].
+#' @param apply Logical. If `TRUE`, install the theme and apply it with
+#'   [rstudioapi::applyTheme()]. Defaults to `FALSE`.
 #'
 #' @returns
 #' A [character][base::character] string containing the path to the `.rstheme`
@@ -90,7 +93,6 @@ convert_to_rstudio_theme <- function(
   force = FALSE,
   apply = FALSE
 ) {
-  # Require RStudio.
   if (!require_rstudio("convert_to_rstudio_theme")) {
     return(NULL)
   }
@@ -114,8 +116,8 @@ convert_to_rstudio_theme <- function(
     tm_temp <- tempfile(fileext = ".tmTheme")
     path <- convert_vs_to_tm_theme(path, tm_temp, name = name)
   } else if (grepl("^http", path)) {
-    # Download only TextMate files here because Visual Studio Code conversion
-    # happens implicitly in `convert_vs_to_tm_theme()`.
+    # Download only TextMate files here because
+    # `convert_vs_to_tm_theme()` already downloads Visual Studio Code themes.
     path <- local_theme_file(path, "tmTheme")
   }
 
@@ -167,7 +169,7 @@ convert_to_rstudio_theme <- function(
   tmcols_scopes <- tmcols_scopes[!empty_row, ]
 
   # Modify selected scopes for the ACE editor.
-  # Convert link-like scopes to href.
+  # Rename link-like scopes to `markup.href`.
   tmcols_scopes[
     grepl(
       "markup[\\S]*link|link[\\S]*markdown",
@@ -176,7 +178,7 @@ convert_to_rstudio_theme <- function(
     ),
   ]$scope <- "markup.href"
 
-  # Add an additional markup heading.
+  # Duplicate `markup.heading` scopes as `heading`.
   heading <- tmcols_scopes[
     grepl("markup.heading", tmcols_scopes$scope, fixed = TRUE),
   ]
@@ -194,7 +196,7 @@ convert_to_rstudio_theme <- function(
 
   tmcols_scopes_end <- create_ace_cascade(tmcols_scopes)
 
-  # Apply final adjustments.
+  # Combine the rules and derive font weight and style.
   end_df <- dplyr::bind_rows(rstheme_top, tmcols_scopes_end)
 
   end_df$fontweight <- ifelse(
@@ -250,6 +252,10 @@ convert_to_rstudio_theme <- function(
   uuid <- generate_uuid()
   tmp <- file.path(tempdir(), uuid)
   dir.create(tmp, recursive = TRUE, showWarnings = FALSE)
+  # Keep the RStudio converter from adding italics back from the source theme.
+  if (!use_italics) {
+    path <- remove_tmtheme_italics(path)
+  }
   theme_name <- rstudioapi_convert_theme(
     path,
     add = FALSE,
@@ -257,8 +263,7 @@ convert_to_rstudio_theme <- function(
     force = TRUE
   )
 
-  # Read the generated RStudio theme CSS and append new CSS rules and
-  # additional Sass variables.
+  # Read the generated RStudio theme CSS.
   tmpfile <- list.files(tmp, full.names = TRUE)
   themelines <- readLines(tmpfile)
 
@@ -311,8 +316,42 @@ convert_to_rstudio_theme <- function(
   outfile
 }
 
+#' Remove italics from a TextMate theme
+#'
+#' @param path Path to a local `.tmTheme` file, which is not modified.
+#' @returns The path to a temporary copy without `italic` in its `fontStyle`
+#'   settings. Other font styles are preserved.
+#' @noRd
+remove_tmtheme_italics <- function(path) {
+  doc <- xml2::read_xml(path)
+  styles <- xml2::xml_find_all(
+    doc,
+    paste0(
+      "//key[normalize-space() = 'fontStyle']",
+      "/following-sibling::*[1][self::string]"
+    )
+  )
+  no_italics <- gsub("italic", "", xml2::xml_text(styles), ignore.case = TRUE)
+  xml2::xml_set_text(styles, normalize_theme_text(no_italics))
+
+  outfile <- tempfile(fileext = ".tmTheme")
+  xml2::write_xml(doc, outfile)
+
+  outfile
+}
+
+#' Install and optionally apply a converted theme
+#'
+#' Installation errors and warnings are reported as messages. The theme is not
+#' applied if installation throws an error.
+#'
+#' @param outfile Path to the `.rstheme` file.
+#' @param theme_name Name of the theme to apply.
+#' @param force,apply Logical. Install the theme if either is `TRUE`. `force`
+#'   overwrites an existing theme and `apply` also applies it.
+#' @returns Called for its side effects.
+#' @noRd
 install_converted_theme <- function(outfile, theme_name, force, apply) {
-  # Install the theme.
   if (any(apply, force)) {
     cli::cli_alert_info("Installing RStudio theme {.val {theme_name}}.")
 
@@ -341,6 +380,12 @@ install_converted_theme <- function(outfile, theme_name, force, apply) {
 }
 
 # nocov start
+#' Mockable wrapper for `rstudioapi::convertTheme()`
+#'
+#' @param path,add,output_location,force Passed to
+#'   `rstudioapi::convertTheme()`.
+#' @returns The value returned by `rstudioapi::convertTheme()`.
+#' @noRd
 rstudioapi_convert_theme <- function(
   path,
   add = FALSE,
@@ -355,15 +400,35 @@ rstudioapi_convert_theme <- function(
   )
 }
 
+#' Mockable wrapper for `sass::sass()`
+#'
+#' @param input,output,cache,options Passed to `sass::sass()`.
+#' @returns The value returned by `sass::sass()`.
+#' @noRd
 sass_sass <- function(input, output, cache = FALSE, options = sass_options()) {
   sass::sass(input, output = output, cache = cache, options = options)
 }
 
+#' Mockable wrapper for `sass::sass_options()`
+#'
+#' @param output_style Passed to `sass::sass_options()`.
+#' @returns The value returned by `sass::sass_options()`.
+#' @noRd
 sass_options <- function(output_style = "expanded") {
   sass::sass_options(output_style = output_style)
 }
 # nocov end
 
+#' Convert TextMate scopes to ACE rules
+#'
+#' Scopes with spaces or more than three components are dropped. Missing parent
+#' scopes inherit colors, but not `fontStyle`, from their children.
+#'
+#' @param tmcols_scopes Data frame with columns `scope`, `foreground`,
+#'   `background` and `fontStyle`.
+#' @returns A data frame with one row per scope and columns `rstheme`,
+#'   `foreground`, `background` and `fontStyle`.
+#' @noRd
 create_ace_cascade <- function(tmcols_scopes) {
   full <- tmcols_scopes
   style_cols <- c("scope", "foreground", "background", "fontStyle")
@@ -424,7 +489,7 @@ create_ace_cascade <- function(tmcols_scopes) {
   # Enrich level-1 scopes with color information from level 2.
   lev1_xtra <- lev2_end
 
-  # Do not inherit `fontStyle` from higher levels.
+  # Do not inherit `fontStyle` from level 2.
   lev1_xtra$fontStyle <- NA_character_
 
   lev1_xtra$scope <- vapply(
@@ -456,6 +521,11 @@ create_ace_cascade <- function(tmcols_scopes) {
   final_ace[, c("rstheme", "foreground", "background", "fontStyle")]
 }
 
+#' Keep the most frequent style for each scope
+#'
+#' @param df Data frame with a `scope` column.
+#' @returns A tibble with the columns of `df` and one row per scope.
+#' @noRd
 more_freq_rule <- function(df) {
   df_g <- dplyr::grouped_df(df, names(df))
   df_g <- dplyr::mutate(df_g, n = dplyr::n())

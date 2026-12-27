@@ -1,10 +1,12 @@
 # rstudiothemes (development version)
 
-- Regenerated the bundled themes on November 20, 2026, using **RStudio** 2026.11.0+203.
-- `convert_vs_to_tm_theme()` and `convert_positron_to_tm_theme()` now select TextMate colors according to the mapping priorities and use the next available color when the preferred one is missing.
-- `install_rstudiothemes()` now reports file copies when `destdir` is supplied.
-- `try_rstudiothemes()` shows keyboard instructions only when the preview waits for input.
+- Regenerated the bundled themes on December 27, 2026, using **RStudio** 2026.11.0+203.
 - Added `"Bootstrap Light"` and `"Bootstrap Dark"` by Bootstrap.
+- `convert_to_rstudio_theme()` now removes all italics that the source theme defines for code when `use_italics = FALSE`, including those added by the **RStudio** converter.
+- `convert_vs_to_tm_theme()` and `convert_positron_to_tm_theme()` now select **TextMate** colors according to the mapping priorities and use the next available color when the preferred one is missing. Themes read from a URL now get a UUID based on the file contents instead of sharing the same one.
+- `generate_uuid()` now uses the whole `hint`, so hints with the same first 16 bytes no longer produce the same UUID. UUIDs generated from a `hint` differ from those of previous versions.
+- `install_rstudiothemes()` now reports file copies when `destdir` is supplied.
+- `try_rstudiothemes()` now shows keyboard instructions only when the preview waits for input.
 
 # rstudiothemes 1.2.0
 
@@ -34,7 +36,7 @@
 # rstudiothemes 1.1.0
 
 - Added a **Shiny** app for online theme conversion: <https://dieghernan-themeconverter.share.connect.posit.cloud/>.
-- Added `"Positron Dark"` and `"Positron Light"` by **Positron**.
+- Added `"Positron Dark"` and `"Positron Light"`, inspired by the **Positron** IDE.
 - Added `"VSCode Dark"` and `"VSCode Light"` by **Visual Studio Code**.
 - Improved JSON parsing by removing invalid trailing commas before `}` or `]`, a common pattern in **Visual Studio Code** themes.
 - `convert_positron_to_tm_theme()` is a new **Positron** alias for `convert_vs_to_tm_theme()`.

@@ -67,6 +67,60 @@ test_that("italic styles can be included or removed", {
   expect_gt(length(grep("font-style: italic", with_italics, fixed = TRUE)), 1L)
 })
 
+test_that("the RStudio converter receives no italics when they are disabled", {
+  local_mock_rstudio_theme_build()
+  seen <- new.env(parent = emptyenv())
+  local_mocked_bindings(rstudioapi_convert_theme = function(
+    path,
+    add,
+    output_location,
+    force
+  ) {
+    seen$styles <- read_tm_theme(path)$fontStyle
+    writeLines(
+      "/* rs-theme-name: Converted Theme */",
+      file.path(output_location, "converted.rstheme")
+    )
+    "Converted Theme"
+  })
+  tmtheme <- system.file(
+    "ext/Skeletor_Syntax.tmTheme",
+    package = "rstudiothemes"
+  )
+
+  convert_to_rstudio_theme(tmtheme, theme_output_path(".rstheme"))
+  expect_gt(length(grep("italic", seen$styles, fixed = TRUE)), 0L)
+
+  convert_to_rstudio_theme(
+    tmtheme,
+    theme_output_path(".rstheme"),
+    use_italics = FALSE
+  )
+  expect_length(grep("italic", seen$styles, fixed = TRUE), 0L)
+})
+
+test_that("removing italics preserves other font styles and the source file", {
+  tmtheme <- withr::local_tempfile(
+    fileext = ".tmTheme",
+    lines = c(
+      "<plist><dict>",
+      "<key>fontStyle</key><string>bold italic underline</string>",
+      "<key>fontStyle</key><string>italic</string>",
+      "<key>name</key><string>My italic theme</string>",
+      "</dict></plist>"
+    )
+  )
+  source_lines <- readLines(tmtheme)
+
+  result <- xml2::read_xml(remove_tmtheme_italics(tmtheme))
+
+  expect_identical(
+    xml2::xml_text(xml2::xml_find_all(result, "//string")),
+    c("bold underline", "", "My italic theme")
+  )
+  expect_identical(readLines(tmtheme), source_lines)
+})
+
 test_that("ACE cascades inherit colors but not higher-level font styles", {
   scopes <- data.frame(
     scope = c("comment", "comment.block.r"),

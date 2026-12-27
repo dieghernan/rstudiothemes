@@ -46,7 +46,7 @@ test_that("invalid argument choices produce contextual errors and hints", {
 
   # Suggest a matching value for a unique partial match.
   expect_snapshot(my_fun("5"), error = TRUE)
-  # Do not suggest a value for an ambiguous partial match.
+  # Do not suggest a value when no choice starts with the input.
   expect_snapshot(my_fun("00"), error = TRUE)
 
   my_fun2 <- function(year = 20) {
@@ -84,6 +84,10 @@ test_that("empty values collapse to NULL while real values are preserved", {
 
 test_that("theme text collapses repeated whitespace", {
   expect_identical(normalize_theme_text("  a  b   c  "), "a b c")
+  expect_identical(
+    normalize_theme_text(paste0("a", strrep(" ", 9), "b")),
+    "a b"
+  )
 })
 
 test_that("theme mappings expose Visual Studio Code and TextMate fields", {

@@ -21,8 +21,7 @@ file does not consist of mapping every setting directly to a CSS selector. When
 before saving it.
 
 `convert_to_rstudio_theme()` delegates this base conversion to
-`rstudioapi::convertTheme()` from **rstudioapi**. **RStudio** performs these steps
-internally:
+`rstudioapi::convertTheme()`. **RStudio** performs these steps internally:
 
 1.  It reads the global **TextMate** settings and supported scopes.
 2.  It inserts the resulting styles into an [**ACE** CSS
@@ -89,7 +88,7 @@ through **RStudio**'s internal conversion or the derived GUI palette.
 
 When converting from **Visual Studio Code** or **Positron** to **TextMate**,
 the converter uses the available color with the lowest `priority` number for
-each TextMate setting.
+each **TextMate** setting.
 
 ::: {#tbl-map}
 ```{r}

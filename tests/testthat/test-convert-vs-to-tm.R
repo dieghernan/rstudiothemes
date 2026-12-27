@@ -3,7 +3,7 @@ test_that("conversion rejects invalid paths and missing required colors", {
   expect_snapshot(error = TRUE, convert_vs_to_tm_theme("a.txt"))
   expect_snapshot(error = TRUE, convert_vs_to_tm_theme("a.json"))
 
-  # Use a theme with missing values.
+  # Use a theme without the required background color.
   vstheme <- system.file("ext/test-color-theme.json", package = "rstudiothemes")
   miss <- jsonlite::read_json(vstheme)
   miss$colors$editor.background <- NULL
@@ -105,8 +105,13 @@ test_that("URL Visual Studio Code inputs are downloaded and converted", {
   read_tm <- read_tm_theme(thef)
   expect_s3_class(read_tm, "tbl_df")
   expect_identical(plist_top_value(thef, "name"), "Tokyo Night")
-})
 
+  # Match the UUID of the same theme read from a local file.
+  expect_identical(
+    plist_top_value(thef, "uuid"),
+    plist_top_value(convert_vs_to_tm_theme(vstheme), "uuid")
+  )
+})
 
 test_that("unnamed themes require an explicit name", {
   fpath <- system.file(

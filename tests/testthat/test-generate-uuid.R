@@ -40,3 +40,13 @@ test_that("hinted UUIDs are stable, distinct and conform to version 4", {
   expect_identical(a, b)
   expect_length(unique(c(a, other)), 2L)
 })
+
+test_that("hints that share their first 16 bytes produce distinct UUIDs", {
+  expect_length(
+    unique(c(
+      generate_uuid("something as seed"),
+      generate_uuid("something as seeX")
+    )),
+    2L
+  )
+})

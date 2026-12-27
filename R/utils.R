@@ -1,5 +1,9 @@
-# Convert color values to hex strings (#RRGGBB or #RRGGBBAA format).
-# Handle color names, RGB triples and hex inputs, then return uppercase hex.
+#' Convert a color to uppercase hex
+#'
+#' @param x A single string.
+#' @returns A `#RRGGBB` string, or `#RRGGBBAA` if the color is not opaque. If
+#'   `x` is not a color, the trimmed input.
+#' @noRd
 col2hex <- function(x) {
   x <- trimws(x)
   x <- expand_hex(x)
@@ -12,7 +16,7 @@ col2hex <- function(x) {
 
   res <- t(res)
 
-  # Handle the alpha channel when present.
+  # Keep the alpha channel only for translucent colors.
   if (res[4] < 255) {
     # Convert to hexadecimal with alpha.
     hex <- rgb(
@@ -23,14 +27,21 @@ col2hex <- function(x) {
       maxColorValue = 255
     )
   } else {
-    # Use an opaque color when no alpha channel is present.
+    # Omit the alpha channel for opaque colors.
     hex <- rgb(red = res[1], green = res[2], blue = res[3], maxColorValue = 255)
   }
 
   toupper(hex)
 }
 
-# Determine the theme type from brightness.
+#' Classify a color as dark or light
+#'
+#' Throws an error if `x` is not a valid color.
+#'
+#' @param x A single color.
+#' @returns `"light"` if the weighted brightness is above 128, otherwise
+#'   `"dark"`.
+#' @noRd
 dark_or_light <- function(x) {
   theme_type <- "dark"
 
@@ -50,7 +61,14 @@ dark_or_light <- function(x) {
   theme_type
 }
 
-# Compatibility helper for R 4.4 and earlier.
+#' Expand short hex colors
+#'
+#' Compatibility helper for \R 4.4 and earlier.
+#'
+#' @param x A single string.
+#' @returns The `#RGB` or `#RGBA` color in long form. Other inputs are returned
+#'   unchanged.
+#' @noRd
 expand_hex <- function(x) {
   if (all(grepl("^#", x), nchar(x) %in% c(4, 5))) {
     rem <- gsub("#", "", x, fixed = TRUE)
@@ -62,7 +80,17 @@ expand_hex <- function(x) {
   x
 }
 
-# Match an argument against allowed values with a clear error message.
+#' Match an argument against allowed values
+#'
+#' Alternative to `match.arg()` that requires exact matches and suggests a close
+#' match in its error message.
+#'
+#' @param arg Function argument to validate.
+#' @param choices Allowed values. If missing, use the defaults of `arg` in the
+#'   calling function.
+#' @returns The matched string, or the first choice if `arg` is `NULL` or
+#'   identical to `choices`.
+#' @noRd
 match_arg_pretty <- function(arg, choices) {
   arg_name <- as.character(substitute(arg)) # nolint
   sys_par <- sys.parent()
@@ -86,7 +114,7 @@ match_arg_pretty <- function(arg, choices) {
   }
 
   lmatch <- match(arg, choices)
-  # Compute an approximate match for the error hint.
+  # Find a unique partial match for the error hint.
   aproxmatch <- pmatch(arg, choices)[1]
 
   if (length(arg) > 1 || is.na(lmatch)) {
@@ -97,7 +125,6 @@ match_arg_pretty <- function(arg, choices) {
       l_choices <- length(choices)
       msg <- paste0("{.str ", choices[-l_choices], "}", collapse = ", ")
       msg <- paste0(msg, " or {.str ", choices[l_choices], "}")
-      # Add "one of" at the beginning.
       msg <- paste0("one of ", msg)
     }
 
@@ -122,6 +149,12 @@ match_arg_pretty <- function(arg, choices) {
   choices[lmatch]
 }
 
+#' Convert missing or empty values to `NULL`
+#'
+#' @param x A vector.
+#' @returns `NULL` if all values are missing or empty. Otherwise, `x` without
+#'   missing values.
+#' @noRd
 ensure_null <- function(x) {
   x_init <- x[!is.na(x)]
   x <- as.vector(x)
@@ -135,13 +168,22 @@ ensure_null <- function(x) {
   x_init
 }
 
+#' Trim text and collapse repeated spaces
+#'
+#' @param x A character vector.
+#' @returns A character vector.
+#' @noRd
 normalize_theme_text <- function(x) {
-  x <- gsub("  ", " ", x, fixed = TRUE)
-  x <- gsub("  ", " ", x, fixed = TRUE)
+  x <- gsub(" {2,}", " ", x)
 
   trimws(x)
 }
 
+#' Read the color mapping table
+#'
+#' @returns A data frame with columns `priority`, `tm`, `vscode` and `rstheme`.
+#'   Empty cells are `NA`.
+#' @noRd
 theme_mapping <- function() {
   read.csv(
     system.file("csv/mapping.csv", package = "rstudiothemes"),
@@ -149,6 +191,11 @@ theme_mapping <- function() {
   )
 }
 
+#' Check that a function is running in RStudio
+#'
+#' @param caller Name of the calling function, without parentheses.
+#' @returns `TRUE` in **RStudio**. Otherwise, `FALSE` after printing a message.
+#' @noRd
 require_rstudio <- function(caller) {
   if (on_rstudio()) {
     return(TRUE)
@@ -164,6 +211,14 @@ require_rstudio <- function(caller) {
   FALSE
 }
 
+#' Get a local copy of a theme file
+#'
+#' Throws an error if the file does not exist.
+#'
+#' @param path Local path or URL.
+#' @param fileext File extension without the leading dot.
+#' @returns The local path. URLs are downloaded to a temporary file.
+#' @noRd
 local_theme_file <- function(path, fileext) {
   if (grepl("^http", path)) {
     local_file <- tempfile(fileext = paste0(".", fileext))
@@ -181,6 +236,11 @@ local_theme_file <- function(path, fileext) {
 }
 
 # nocov start
+#' Mockable wrapper for `download.file()`
+#'
+#' @param url,destfile,quiet,mode Passed to `download.file()`.
+#' @returns The value returned by `download.file()`.
+#' @noRd
 download_theme_file <- function(url, destfile, quiet = TRUE, mode = "wb") {
   download.file(url, destfile, quiet = quiet, mode = mode)
 }

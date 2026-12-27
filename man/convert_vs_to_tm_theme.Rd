@@ -44,6 +44,10 @@ theme and write the equivalent \strong{TextMate} theme file (\code{.tmTheme}).
 \code{convert_positron_to_tm_theme()} is an alias for
 \code{convert_vs_to_tm_theme()}.
 }
+\details{
+The input theme must provide background, foreground and selection colors.
+Otherwise, this function throws an error.
+}
 \examples{
 vstheme <- system.file("ext/test-simple-color-theme.json",
   package = "rstudiothemes"

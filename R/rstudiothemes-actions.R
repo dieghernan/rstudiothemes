@@ -1,32 +1,70 @@
 # nocov start
+#' Mockable wrapper for `rstudioapi::addTheme()`
+#'
+#' @param theme,force Passed to `rstudioapi::addTheme()`.
+#' @returns The value returned by `rstudioapi::addTheme()`.
+#' @noRd
 rstudioapi_add_theme <- function(theme, force = TRUE) {
   rstudioapi::addTheme(theme, force = force)
 }
 
+#' Mockable wrapper for `rstudioapi::removeTheme()`
+#'
+#' @param theme Theme name.
+#' @returns The value returned by `rstudioapi::removeTheme()`.
+#' @noRd
 rstudioapi_remove_theme <- function(theme) {
   rstudioapi::removeTheme(theme)
 }
 
+#' Mockable wrapper for `rstudioapi::getThemes()`
+#'
+#' @returns The value returned by `rstudioapi::getThemes()`.
+#' @noRd
 rstudioapi_get_themes <- function() {
   rstudioapi::getThemes()
 }
 
+#' Mockable wrapper for `rstudioapi::getThemeInfo()`
+#'
+#' @returns The value returned by `rstudioapi::getThemeInfo()`.
+#' @noRd
 rstudioapi_get_theme_info <- function() {
   rstudioapi::getThemeInfo()
 }
 
+#' Mockable wrapper for `rstudioapi::applyTheme()`
+#'
+#' @param theme Theme name.
+#' @returns The value returned by `rstudioapi::applyTheme()`.
+#' @noRd
 rstudioapi_apply_theme <- function(theme) {
   rstudioapi::applyTheme(theme)
 }
 
+#' Mockable wrapper for `readline()`
+#'
+#' @param prompt Prompt text.
+#' @returns The text typed by the user.
+#' @noRd
 rstudiothemes_readline <- function(prompt) {
   readline(prompt)
 }
 
+#' Mockable wrapper for `Sys.sleep()`
+#'
+#' @param time Number of seconds to wait.
+#' @returns Called for its side effects.
+#' @noRd
 rstudiothemes_sleep <- function(time) {
   Sys.sleep(time)
 }
 
+#' Mockable wrapper for `file.copy()`
+#'
+#' @param from,to,overwrite Passed to `file.copy()`.
+#' @returns A logical vector indicating which files were copied.
+#' @noRd
 copy_theme_files <- function(from, to, overwrite = TRUE) {
   file.copy(from, to, overwrite = overwrite)
 }
@@ -54,7 +92,7 @@ copy_theme_files <- function(from, to, overwrite = TRUE) {
 #' - `install_rstudiothemes()` installs bundled themes.
 #' - `remove_rstudiothemes()` removes installed copies of bundled themes.
 #' - `list_rstudiothemes()` lists installed or available themes.
-#' - `try_rstudiothemes()` previews bundled themes.
+#' - `try_rstudiothemes()` previews installed bundled themes.
 #'
 #' @section Bundled themes:
 #' \CRANpkg{rstudiothemes} includes **RStudio** themes based on the following
@@ -78,10 +116,11 @@ copy_theme_files <- function(from, to, overwrite = TRUE) {
 #' list_rstudiothemes(list_installed = FALSE)
 NULL
 
-#' @param style Theme group: `"all"`, `"dark"` or `"light"`.
+#' @param style Theme group: `"all"` (default), `"dark"` or `"light"`.
 #' @param destdir Optional directory for `.rstheme` files. By default, themes
 #'   are installed with [rstudioapi::addTheme()]. Use this argument to copy
-#'   themes to a non-standard directory instead.
+#'   themes to another directory instead. The directory is created if needed and
+#'   existing files are overwritten.
 #' @param themes Optional character vector of theme names. If provided, only
 #'   these themes are used and `style` is ignored.
 #'
@@ -100,7 +139,6 @@ install_rstudiothemes <- function(
   themes = NULL,
   destdir = NULL
 ) {
-  # Require RStudio.
   if (!require_rstudio("install_rstudiothemes")) {
     return(NULL)
   }
@@ -152,7 +190,6 @@ install_rstudiothemes <- function(
 #' @rdname rstudiothemes-actions
 #' @export
 remove_rstudiothemes <- function(style = c("all", "dark", "light")) {
-  # Require RStudio.
   if (!require_rstudio("remove_rstudiothemes")) {
     return(NULL)
   }
@@ -189,7 +226,6 @@ list_rstudiothemes <- function(
     return(names(list_pkg_rstudiothemes(style = style)))
   }
 
-  # Require RStudio.
   if (!require_rstudio("list_rstudiothemes")) {
     return(NULL)
   }
@@ -213,6 +249,14 @@ list_rstudiothemes <- function(
   unname(themes)
 }
 
+#' List the theme files bundled with the package
+#'
+#' @param style Theme group: `"all"`, `"dark"` or `"light"`.
+#' @param themes Optional character vector of theme names. If provided, `style`
+#'   does not filter the result.
+#' @returns A character vector of file paths named by theme, or `NULL` if no
+#'   requested theme matches.
+#' @noRd
 list_pkg_rstudiothemes <- function(
   style = c("all", "dark", "light"),
   themes = NULL
@@ -247,8 +291,8 @@ list_pkg_rstudiothemes <- function(
         "{.val {unmatched}}."
       ))
       cli::cli_alert_info(paste0(
-        "Use {.run rstudiothemes::list_rstudiothemes()} to check ",
-        "available names."
+        "Use {.run rstudiothemes::list_rstudiothemes(list_installed = FALSE)} ",
+        "to check available names."
       ))
     }
 
@@ -279,8 +323,8 @@ list_pkg_rstudiothemes <- function(
   allt[!dark]
 }
 
-#' @param delay Number of seconds to wait before advancing automatically.
-#'   Set to `0` to wait for keyboard input after each theme.
+#' @param delay Number of seconds to wait before advancing automatically. If `0`
+#'   (default), wait for you to type a choice and press Enter after each theme.
 #'
 #' @returns
 #' `try_rstudiothemes()` is called for its side effects. It previews installed
@@ -299,14 +343,13 @@ try_rstudiothemes <- function(
 ) {
   style <- match_arg_pretty(style)
 
-  # Require RStudio.
   if (!require_rstudio("try_rstudiothemes")) {
     return(NULL)
   }
 
   # Use explicit theme names when supplied. Otherwise, filter by style.
   if (!is.null(themes)) {
-    # Validate theme names.
+    # Keep only the requested themes that are installed.
     all_installed <- intersect(themes, list_rstudiothemes())
   } else {
     all_installed <- list_rstudiothemes(style)
@@ -324,7 +367,7 @@ try_rstudiothemes <- function(
     "Trying {length(try_themes)} theme{?s} from {.pkg rstudiothemes}."
   )
   if (isTRUE(delay <= 0)) {
-    cli::cli_alert("At the prompt, choose one of:")
+    cli::cli_alert("At the prompt, type one of these and press Enter:")
     cli::cli_bullets(c(
       "*" = "{.kbd n} or {.kbd SPACE} to try the {.strong next} theme.",
       "*" = "{.kbd k} to {.strong keep} that theme.",
@@ -350,8 +393,14 @@ try_rstudiothemes <- function(
   )
 }
 
+#' Explain how to install the bundled themes
+#'
+#' @returns Called for its side effects.
+#' @noRd
 cli_how2install <- function() {
-  cli::cli_alert_warning("No {.pkg rstudiothemes} themes are installed.")
+  cli::cli_alert_warning(
+    "No matching {.pkg rstudiothemes} themes are installed."
+  )
   cli::cli_alert_info(paste0(
     "Use {.fn rstudiothemes::install_rstudiothemes} to install ",
     "the package themes."

@@ -9,7 +9,8 @@ on_rstudio()
 }
 \value{
 A \link[base:logical]{logical} value, \code{TRUE} if running in \strong{RStudio} and
-\code{FALSE} otherwise.
+\code{FALSE} otherwise. When it returns \code{FALSE}, it also prints a message with the
+detected GUI.
 }
 \description{
 Detect whether the current \R session is running in \strong{RStudio} to decide

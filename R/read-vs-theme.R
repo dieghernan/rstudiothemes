@@ -23,26 +23,14 @@
 #' read_vs_theme(vstheme)
 #'
 read_vs_theme <- function(path) {
-  # Validate inputs.
-  if (missing(path)) {
-    cli::cli_abort("The {.arg path} argument is required.")
-  }
-
-  if (tools::file_ext(path) != "json") {
-    cli::cli_abort(paste0(
-      "The {.arg path} argument must be a {.file .json} file",
-      ", not {.val {tools::file_ext(path)}}."
-    ))
-  }
-
-  local_file <- local_theme_file(path, "json")
+  local_file <- local_vs_theme_file(path)
 
   # Read and prepare the Visual Studio Code or Positron theme.
   vs <- safe_read_json(local_file)
 
   vs <- rapply(vs, col2hex, how = "list")
 
-  # Remove trailing and repeated whitespace.
+  # Trim surrounding whitespace and collapse repeated spaces.
   vs <- rapply(vs, normalize_theme_text, how = "list")
 
   # Extract high-level inputs.
@@ -72,7 +60,7 @@ read_vs_theme <- function(path) {
       scopes <- paste0(scopes, collapse = ",")
       scopes <- unlist(strsplit(scopes, ","))
 
-      # Handle tokens with no named values.
+      # Treat an unnamed value as the foreground color.
       vals <- unlist(this_tok[[1]])
       if (any(is.null(names(vals)))) {
         vals <- vals[1]
@@ -153,7 +141,7 @@ read_vs_theme <- function(path) {
   # Combine all data frames.
   final_df <- dplyr::bind_rows(top_df, settings_df, semantic_df, token_df)
 
-  # Add missing columns if they do not exist.
+  # Add missing columns.
   if (!"background" %in% names(final_df)) {
     final_df$background <- NA
   }
@@ -184,7 +172,7 @@ read_vs_theme <- function(path) {
   final_df[final_df == ""] <- NA
   # jarl-ignore-end nzchar
 
-  # Filter undefined rows.
+  # Drop rows with no value or style information.
   undef <- is.na(final_df$value) &
     is.na(final_df$foreground) &
     is.na(final_df$background) &
@@ -200,11 +188,44 @@ read_vs_theme <- function(path) {
 #' @export
 read_positron_theme <- read_vs_theme
 
-# Parse theme JSON after removing inline comments and trailing commas.
+#' Validate a theme path and get a local copy of the file
+#'
+#' Throws an error if `path` is missing or is not a `.json` file.
+#'
+#' @param path Local path or URL to a `.json` theme file.
+#' @param call Environment of the function reported in error messages.
+#' @returns The local path. URLs are downloaded to a temporary file.
+#' @noRd
+local_vs_theme_file <- function(path, call = parent.frame()) {
+  if (missing(path)) {
+    cli::cli_abort("The {.arg path} argument is required.", call = call)
+  }
+
+  if (tools::file_ext(path) != "json") {
+    cli::cli_abort(
+      paste0(
+        "The {.arg path} argument must be a {.file .json} file",
+        ", not {.val {tools::file_ext(path)}}."
+      ),
+      call = call
+    )
+  }
+
+  local_theme_file(path, "json")
+}
+
+#' Read theme JSON with comments and trailing commas
+#'
+#' Line comments, trailing commas and lines containing `$schema` are removed
+#' before parsing.
+#'
+#' @param local_file Path to a local JSON file.
+#' @returns A nested list with the parsed JSON.
+#' @noRd
 safe_read_json <- function(local_file) {
   lns <- readLines(local_file, warn = FALSE)
 
-  # Flatten and clean the JSON lines.
+  # Drop empty lines and trim surrounding whitespace.
   lns <- trimws(lns[nzchar(lns)])
   # Remove the schema key.
   lns <- lns[!grepl("$schema", lns, fixed = TRUE)]
@@ -214,14 +235,14 @@ safe_read_json <- function(local_file) {
   r2 <- trimws(r2)
   r2 <- r2[nzchar(r2)]
 
-  # Remove trailing commas by collapsing the JSON.
+  # Collapse the JSON to one line, then remove trailing commas.
   r2 <- paste0(r2, collapse = "")
   r2 <- gsub(",}", "}", r2, fixed = TRUE)
   r2 <- gsub(", }", "}", r2, fixed = TRUE)
   r2 <- gsub(", ]", "]", r2, fixed = TRUE)
   r2 <- gsub(",]", "]", r2, fixed = TRUE)
 
-  # Write and read the cleaned JSON.
+  # Round-trip the JSON so `read_json()` returns nested lists.
   json_ok <- jsonlite::fromJSON(r2)
   tmp_js <- tempfile(fileext = ".json")
   jsonlite::write_json(json_ok, tmp_js)

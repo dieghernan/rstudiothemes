@@ -1,4 +1,4 @@
-// Similar to the treatment for vscode
+// Keep these mixes in sync with `additional_cols()` in R/convert-tm-to-vs.R.
 
 $bg: white !default;
 $fg: black !default;
@@ -15,8 +15,7 @@ $bgfg2: mix($bg, $fg, 70%);
 /* ---- RStudio Theme ---- */
 
 /* Main window borders and ribbons (Environment > Function, etc.) */
-//  "sideBar.background" = bgfg1,
-//  "sideBar.foreground" = fg,
+// VS Code equivalents: sideBar.background and sideBar.foreground.
 .rstudio-themes-flat .rstudio-themes-default,
 .rstudio-themes-flat .rstudio-themes-dark-grey {
 	background: $bgfg1;
@@ -26,7 +25,7 @@ $bgfg2: mix($bg, $fg, 70%);
 		background: $bgfg1;
 	}
 
-	// collapsed toolbar on rstudio server
+	// Collapsed toolbar on RStudio Server
 	[role="banner"] + [role="navigation"],
 	header + [role="navigation"] {
 		& > table > tbody > tr > td {
@@ -48,7 +47,7 @@ $bgfg2: mix($bg, $fg, 70%);
 		border-width: 1px;
 	}
 
-	// git tab
+	// Git tab
 	.GNTYACMBKYC {
 		background-color: $bgaccent1;
 	}
@@ -83,11 +82,7 @@ $bgfg2: mix($bg, $fg, 70%);
 }
 
 /* Editor Group & Tabs */
-// "editorGroupHeader.tabsBackground" = bgaccent1,
-//"tab.activeBackground" = bgaccent2,
-//"tab.activeForeground" = accent,
-// "tab.inactiveBackground" = bgfg1,
-// "tab.inactiveForeground" = fg,
+// VS Code equivalents: editorGroupHeader.tabsBackground and tab.*.
 
 .rstudio-themes-dark-grey,
 .rstudio-themes-default {
@@ -98,7 +93,7 @@ $bgfg2: mix($bg, $fg, 70%);
 		background: $bgaccent1;
 	}
 
-	//Tab: Inactive
+	// Tab: Inactive
 	.gwt-TabLayoutPanelTabs table.rstheme_tabLayoutCenter,
 	.rstheme_minimizedWindowObject table.rstheme_tabLayoutCenter {
 		background: $bgfg1;
@@ -116,7 +111,7 @@ $bgfg2: mix($bg, $fg, 70%);
 
 		.gwt-Label {
 			color: $accent;
-			font-style: italic; // vscode style
+			font-style: italic; // Match the VS Code preview tab style.
 		}
 	}
 
@@ -135,7 +130,7 @@ $bgfg2: mix($bg, $fg, 70%);
 
 .rstudio-themes-dark-grey,
 .rstudio-themes-default {
-	// Breadcrumbs
+	// Secondary toolbar and data grid header
 	.rstheme_secondaryToolbar,
 	.dataGridHeader {
 		background: $bgfg1;
@@ -207,7 +202,7 @@ $bgfg2: mix($bg, $fg, 70%);
 	}
 }
 
-/* hacky toolbars section */
+/* Data viewer overrides */
 
 .rstudio-themes-dark-grey,
 .rstudio-themes-default {
@@ -228,7 +223,7 @@ $bgfg2: mix($bg, $fg, 70%);
 	}
 }
 
-/* job progress bar */
+/* Job progress bar */
 .rstheme_toolbarWrapper,
 .windowframe {
 	[role="progressbar"] > div {
@@ -236,14 +231,14 @@ $bgfg2: mix($bg, $fg, 70%);
 	}
 }
 
-// Input only in dark
+// Checkboxes in dark themes only
 .rstudio-themes-dark-grey {
 	input[type="checkbox" i] {
 		background-color: $bgaccent3;
 	}
 }
 
-/* scrollbars */
+/* Scrollbars */
 // In tabs only
 .rstudio-themes-flat,
 .rstudio-themes-dark-grey,

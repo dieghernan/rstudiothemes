@@ -9,7 +9,6 @@ setwd("./data-raw/theme-dracula")
 system("npm install")
 system("npm run build")
 
-# Copy the themes.
 thems <- list.files("theme", pattern = ".json", full.names = TRUE)
 file.copy(thems, "../vscode_themes", overwrite = TRUE)
 

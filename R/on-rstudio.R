@@ -6,7 +6,8 @@
 #'
 #' @returns
 #' A [logical][base::logical] value, `TRUE` if running in **RStudio** and
-#' `FALSE` otherwise.
+#' `FALSE` otherwise. When it returns `FALSE`, it also prints a message with the
+#' detected GUI.
 #'
 #' @family helpers
 #' @export
@@ -26,7 +27,10 @@ on_rstudio <- function() {
   FALSE
 }
 
-# Helper functions.
+#' Detect the current GUI
+#'
+#' @returns `"Visual Studio Code"` if detected, otherwise `.Platform$GUI`.
+#' @noRd
 detect_gui <- function() {
   # Return the platform GUI string, but override it for Visual Studio Code.
   gui <- .Platform$GUI
@@ -37,7 +41,12 @@ detect_gui <- function() {
   gui
 }
 
+#' Check for a Visual Studio Code terminal
+#'
+#' @returns `TRUE` if the `TERM_PROGRAM` environment variable is `"vscode"`,
+#'   otherwise `FALSE`.
+#' @noRd
 on_vscode <- function() {
-  # Detect Visual Studio Code through the TERM_PROGRAM environment variable.
+  # Detect Visual Studio Code through the `TERM_PROGRAM` variable.
   Sys.getenv("TERM_PROGRAM") == "vscode"
 }

@@ -40,8 +40,10 @@
 #' generate_uuid(hint)
 generate_uuid <- function(hint = NULL) {
   if (!is.null(hint)) {
-    hint_n <- paste(rep(as.character(hint), 16), collapse = " ")
-    raw_n <- charToRaw(hint_n)[seq_len(16)]
+    # Hash the whole hint so that hints with a common start remain distinct.
+    hash <- cli::hash_md5(paste(as.character(hint), collapse = " "))
+    pos <- seq(1, 31, by = 2)
+    raw_n <- as.raw(strtoi(substring(hash, pos, pos + 1), base = 16L))
   } else {
     raw_n <- as.raw(sample.int(256L, 16, replace = TRUE) - 1L)
   }
@@ -49,10 +51,10 @@ generate_uuid <- function(hint = NULL) {
   # Adapted from `ids::uuid()` (development version).
   bytes <- matrix(raw_n, 16, 1)
 
-  ## Set the high nibble of the 7th byte to 4.
+  # Set the high nibble of the 7th byte to 4.
   bytes[7, ] <- as.raw(0x40) | (bytes[7, ] & as.raw(0xf))
-  ## Set the two most significant bits of the 9th byte to 10'B, so the high
-  ## nibble is one of {8, 9, a, b}.
+  # Set the two most significant bits of the 9th byte to binary 10, so the high
+  # nibble is 8, 9, a or b.
   bytes[9, ] <- as.raw(0x80) | (bytes[9, ] & as.raw(0x3f))
 
   a <- apply(bytes[1:4, , drop = FALSE], 2, paste, collapse = "")
@@ -61,6 +63,5 @@ generate_uuid <- function(hint = NULL) {
   d <- apply(bytes[9:10, , drop = FALSE], 2, paste, collapse = "")
   e <- apply(bytes[11:16, , drop = FALSE], 2, paste, collapse = "")
 
-  # Return the UUID.
   paste(a, b, c, d, e, sep = "-")
 }

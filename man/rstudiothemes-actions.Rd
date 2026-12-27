@@ -22,21 +22,22 @@ list_rstudiothemes(style = c("all", "dark", "light"), list_installed = TRUE)
 try_rstudiothemes(style = c("all", "dark", "light"), themes = NULL, delay = 0)
 }
 \arguments{
-\item{style}{Theme group: \code{"all"}, \code{"dark"} or \code{"light"}.}
+\item{style}{Theme group: \code{"all"} (default), \code{"dark"} or \code{"light"}.}
 
 \item{themes}{Optional character vector of theme names. If provided, only
 these themes are used and \code{style} is ignored.}
 
 \item{destdir}{Optional directory for \code{.rstheme} files. By default, themes
 are installed with \code{\link[rstudioapi:addTheme]{rstudioapi::addTheme()}}. Use this argument to copy
-themes to a non-standard directory instead.}
+themes to another directory instead. The directory is created if needed and
+existing files are overwritten.}
 
 \item{list_installed}{If \code{TRUE} (default), list installed
 \CRANpkg{rstudiothemes} themes. If \code{FALSE}, list themes available in the
 package.}
 
-\item{delay}{Number of seconds to wait before advancing automatically.
-Set to \code{0} to wait for keyboard input after each theme.}
+\item{delay}{Number of seconds to wait before advancing automatically. If \code{0}
+(default), wait for you to type a choice and press Enter after each theme.}
 }
 \value{
 \code{install_rstudiothemes()} and \code{remove_rstudiothemes()} are called for their
@@ -73,7 +74,7 @@ when called from other IDEs. The exception is
 \item \code{install_rstudiothemes()} installs bundled themes.
 \item \code{remove_rstudiothemes()} removes installed copies of bundled themes.
 \item \code{list_rstudiothemes()} lists installed or available themes.
-\item \code{try_rstudiothemes()} previews bundled themes.
+\item \code{try_rstudiothemes()} previews installed bundled themes.
 }
 }
 
@@ -104,7 +105,7 @@ created with \strong{Pandoc} (MIT License).
 \item OKSolar Theme by dieghernan (MIT License).
 \item One Dark Pro Theme by binaryify (MIT License).
 \item Overflow Theme by dieghernan (MIT License).
-\item Panda Theme by Panda Theme (no license declared).
+\item Panda Syntax Theme by Panda Theme (no license declared).
 \item Positron Dark and Light Themes by dieghernan, inspired by the \strong{Positron IDE}
 (MIT License).
 \item Selenized Themes by dieghernan (MIT License).

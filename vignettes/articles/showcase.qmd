@@ -55,7 +55,8 @@ The bundled themes are also distributed in a single `.zip` file:
 Unzip the file and install the themes using the [**RStudio** IDE
 interface](https://docs.posit.co/ide/user/ide/guide/ui/appearance.html).
 
-In **RStudio**, choose `Tools > Global Options > Appearance > Add`.
+In **RStudio**, choose `Tools > Global Options > Appearance > Add` and select an
+`.rstheme` file.
 
 ::: {#fig-ui}
 ![](rstudiogui.png){.nolightbox alt="RStudio Appearance options with an editor theme list and a syntax-highlighted code preview. The Add button below the list opens a file picker to install a theme."

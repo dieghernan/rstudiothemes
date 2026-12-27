@@ -5,7 +5,7 @@
         "Selenized Light"))
     Message
       ! Could not match 1 requested theme name: "XXX".
-      i Use `rstudiothemes::list_rstudiothemes()` to check available names.
+      i Use `rstudiothemes::list_rstudiothemes(list_installed = FALSE)` to check available names.
 
 # two unmatched theme names use plural guidance
 
@@ -13,7 +13,7 @@
       result <- list_pkg_rstudiothemes(themes = c("a", "b"))
     Message
       ! Could not match 2 requested theme names: "a" and "b".
-      i Use `rstudiothemes::list_rstudiothemes()` to check available names.
+      i Use `rstudiothemes::list_rstudiothemes(list_installed = FALSE)` to check available names.
 
 # three unmatched theme names use list guidance
 
@@ -21,14 +21,14 @@
       result <- list_pkg_rstudiothemes(themes = c("a", "b", "c"))
     Message
       ! Could not match 3 requested theme names: "a", "b", and "c".
-      i Use `rstudiothemes::list_rstudiothemes()` to check available names.
+      i Use `rstudiothemes::list_rstudiothemes(list_installed = FALSE)` to check available names.
 
 # missing installations provide actionable guidance
 
     Code
       cli_how2install()
     Message
-      ! No rstudiothemes themes are installed.
+      ! No matching rstudiothemes themes are installed.
       i Use `rstudiothemes::install_rstudiothemes()` to install the package themes.
 
 # custom installation directories receive copied theme files
@@ -71,7 +71,7 @@
     Code
       res <- list_rstudiothemes()
     Message
-      ! No rstudiothemes themes are installed.
+      ! No matching rstudiothemes themes are installed.
       i Use `rstudiothemes::install_rstudiothemes()` to install the package themes.
 
 # timed previews restore the original theme
@@ -90,7 +90,7 @@
       try_rstudiothemes(themes = c("Light Theme", "Dark Theme"))
     Message
       > Trying 2 themes from rstudiothemes.
-      > At the prompt, choose one of:
+      > At the prompt, type one of these and press Enter:
       * [n] or [SPACE] to try the next theme.
       * [k] to keep that theme.
       * [q] to quit and restore your original theme.
@@ -104,7 +104,7 @@
       try_rstudiothemes(themes = "Light Theme")
     Message
       > Trying 1 theme from rstudiothemes.
-      > At the prompt, choose one of:
+      > At the prompt, type one of these and press Enter:
       * [n] or [SPACE] to try the next theme.
       * [k] to keep that theme.
       * [q] to quit and restore your original theme.

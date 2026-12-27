@@ -9,7 +9,6 @@ setwd("./data-raw/github-theme")
 system("npm install")
 system("npm run build")
 
-# Copy the themes.
 thems <- list.files("themes", pattern = ".json", full.names = TRUE)
 file.copy(thems, "../vscode_themes", overwrite = TRUE)
 

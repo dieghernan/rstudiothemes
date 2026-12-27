@@ -12,11 +12,17 @@ read_tm_theme(path)
 }
 \value{
 A \link[tibble:tbl_df]{tibble} containing the theme metadata, color settings
-and token scopes.
+and token scopes. Its main columns are \code{section}, \code{name}, \code{scope}, \code{value},
+\code{foreground}, \code{background} and \code{fontStyle}.
 }
 \description{
 Read a \code{.tmTheme} XML file representing a \strong{TextMate} or \strong{Sublime Text}
 theme.
+}
+\details{
+The file must define the \code{background}, \code{caret}, \code{foreground}, \code{invisibles},
+\code{lineHighlight} and \code{selection} settings. Otherwise, this function throws an
+error.
 }
 \examples{
 the_theme <- system.file("ext/test-color-theme.json",

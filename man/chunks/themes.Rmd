@@ -20,7 +20,7 @@
 - OKSolar Theme by dieghernan (MIT License).
 - One Dark Pro Theme by binaryify (MIT License).
 - Overflow Theme by dieghernan (MIT License).
-- Panda Theme by Panda Theme (no license declared).
+- Panda Syntax Theme by Panda Theme (no license declared).
 - Positron Dark and Light Themes by dieghernan, inspired by the **Positron IDE**
   (MIT License).
 - Selenized Themes by dieghernan (MIT License).

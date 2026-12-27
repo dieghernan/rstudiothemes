@@ -16,7 +16,8 @@ file in \code{.json} format.}
 }
 \value{
 A \link[tibble:tbl_df]{tibble} containing the theme metadata, color settings
-and token scopes.
+and token scopes. Its main columns are \code{section}, \code{name}, \code{scope}, \code{value},
+\code{foreground}, \code{background} and \code{fontStyle}.
 }
 \description{
 Read a \code{.json} file representing a \strong{Visual Studio Code} or \strong{Positron}

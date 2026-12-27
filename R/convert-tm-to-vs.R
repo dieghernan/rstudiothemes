@@ -4,6 +4,10 @@
 #' Convert a `.tmTheme` file representing a **TextMate** theme and write the
 #' equivalent **Visual Studio Code** or **Positron** theme file (`.json`).
 #'
+#' @details
+#' The theme type is taken from the `semanticClass` value in the input file.
+#' Themes whose class does not contain `dark` are treated as light.
+#'
 #' @inheritParams read_tm_theme path
 #' @inheritParams convert_vs_to_tm_theme outfile name
 #' @param author Theme author. If `NULL`, use the author from the input file,
@@ -98,7 +102,7 @@ convert_tm_to_vs_theme <- function(
     )
   }
 
-  # Blend and sort colors.
+  # Merge the default and mapped colors, then sort them by name.
   col_end <- tmtheme_vs_colors(init, col_l)
   tok <- tmtheme_vs_token_colors(theme_db, col_l$editor.foreground)
 
@@ -131,16 +135,35 @@ convert_tm_to_vs_theme <- function(
 #' @export
 convert_tm_to_positron_theme <- convert_tm_to_vs_theme
 
+#' Get theme values by name
+#'
+#' @param x Theme tibble from `read_tm_theme()`.
+#' @param field Value to match in the `name` column.
+#' @param feature Name of the column to extract.
+#' @returns The non-missing values, or `NULL` if all are missing or empty.
+#' @noRd
 get_table_value <- function(x, field, feature = "value") {
   ensure_null(x[x$name == field, ][[feature]])
 }
 
+#' Get theme values by scope
+#'
+#' @param x Theme tibble from `read_tm_theme()`.
+#' @param scope Scope to match exactly.
+#' @param feature Name of the column to extract.
+#' @returns The non-missing values, or `NULL` if all are missing or empty.
+#' @noRd
 get_table_scope <- function(x, scope, feature) {
   has_scope <- x[!is.na(x$scope), ]
 
   ensure_null(has_scope[has_scope$scope == scope, ][[feature]])
 }
 
+#' Derive default Visual Studio Code colors from a TextMate theme
+#'
+#' @param theme_db Theme tibble from `read_tm_theme()`.
+#' @returns A named list of colors from `additional_cols()`.
+#' @noRd
 tmtheme_default_vs_colors <- function(theme_db) {
   comment <- get_table_scope(theme_db, "comment", "foreground")
   fg <- get_table_value(theme_db, "foreground", "foreground")
@@ -151,6 +174,11 @@ tmtheme_default_vs_colors <- function(theme_db) {
   additional_cols(bg, fg, comment, selection, accent)
 }
 
+#' Map TextMate settings to Visual Studio Code colors
+#'
+#' @param theme_db Theme tibble from `read_tm_theme()`.
+#' @returns A list of colors named by Visual Studio Code setting.
+#' @noRd
 tmtheme_mapped_vs_colors <- function(theme_db) {
   mapping <- theme_mapping()
 
@@ -167,6 +195,12 @@ tmtheme_mapped_vs_colors <- function(theme_db) {
   as.list(col_l)
 }
 
+#' Merge default and mapped colors
+#'
+#' @param default_colors Named list of derived colors.
+#' @param mapped_colors Named list of mapped colors, which take precedence.
+#' @returns A named list sorted by name, without empty entries.
+#' @noRd
 tmtheme_vs_colors <- function(default_colors, mapped_colors) {
   colors <- modifyList(default_colors, mapped_colors)
   colors <- colors[sort(names(colors))]
@@ -174,6 +208,13 @@ tmtheme_vs_colors <- function(default_colors, mapped_colors) {
   colors[lengths(colors) > 0]
 }
 
+#' Build the `tokenColors` entries
+#'
+#' @param theme_db Theme tibble from `read_tm_theme()`.
+#' @param foreground Default foreground color.
+#' @returns A list of token rules that starts with the default foreground, or
+#'   `NULL` if the theme has fewer than two token rows.
+#' @noRd
 tmtheme_vs_token_colors <- function(theme_db, foreground) {
   tokencols <- theme_db[
     theme_db$section == "tokenColors",
@@ -201,6 +242,12 @@ tmtheme_vs_token_colors <- function(theme_db, foreground) {
   tok
 }
 
+#' Group token scopes that share a name and style
+#'
+#' @param tokencols Data frame of token colors with an `index` column.
+#' @returns A data frame with one row per name and style. Column `sc` contains
+#'   the collapsed scopes and `minr` the collapsed row indexes.
+#' @noRd
 group_tmtheme_token_colors <- function(tokencols) {
   tokencols[is.na(tokencols)] <- "MISSING_VALUE"
   splitted <- split(
@@ -233,6 +280,12 @@ group_tmtheme_token_colors <- function(tokencols) {
   tok_g
 }
 
+#' Build one `tokenColors` entry
+#'
+#' @param token_row One row from `group_tmtheme_token_colors()`.
+#' @returns A list with `name`, `scope` and `settings`, or `NULL` if the row
+#'   has no style.
+#' @noRd
 tmtheme_vs_token <- function(token_row) {
   settings <- list()
 
@@ -258,6 +311,11 @@ tmtheme_vs_token <- function(token_row) {
   list(name = token_row$name, scope = scp, settings = settings)
 }
 
+#' Derive interface colors from a base palette
+#'
+#' @param bg,fg,comment,selection,accent Base colors as hex strings.
+#' @returns A list of colors named by Visual Studio Code setting.
+#' @noRd
 additional_cols <- function(bg, fg, comment, selection, accent) {
   bgaccent1 <- colorspace::hex(colorspace::mixcolor(
     0.98,
@@ -390,7 +448,7 @@ additional_cols <- function(bg, fg, comment, selection, accent) {
     "statusBar.noFolderBackground" = selection,
     "statusBarItem.remoteForeground" = bg,
 
-    # Title bar colors (macOS only).
+    # Title bar colors.
     "titleBar.activeForeground" = fg,
     "titleBar.activeBackground" = bgaccent1,
     "titleBar.inactiveForeground" = comment,

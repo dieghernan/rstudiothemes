@@ -4,6 +4,10 @@
 #' Convert a `.json` file representing a **Visual Studio Code** or **Positron**
 #' theme and write the equivalent **TextMate** theme file (`.tmTheme`).
 #'
+#' @details
+#' The input theme must provide background, foreground and selection colors.
+#' Otherwise, this function throws an error.
+#'
 #' @inheritParams read_vs_theme path
 #' @param outfile Path where the resulting file will be written. Defaults to
 #'   a temporary file created with [tempfile()].
@@ -40,12 +44,10 @@ convert_vs_to_tm_theme <- function(
   author = NULL
 ) {
   # Read and parse the Visual Studio Code theme file.
-  vs_df <- read_vs_theme(path)
+  local_file <- local_vs_theme_file(path)
+  vs_df <- read_vs_theme(local_file)
 
-  # Prepare the settings data frame.
   settings_df <- tmtheme_settings_df(vs_df)
-
-  # Prepare the scopes data frame.
   scopes_df <- tmtheme_scopes_df(vs_df)
 
   # Extract top-level metadata.
@@ -82,8 +84,8 @@ convert_vs_to_tm_theme <- function(
 
   comm <- "Generated with rstudiothemes R package"
 
-  # Generate a UUID from the original file's MD5 hash.
-  md5 <- unname(tools::md5sum(path))
+  # Generate a UUID from the MD5 hash of the original file contents.
+  md5 <- unname(tools::md5sum(local_file))
   uuid <- generate_uuid(md5)
 
   toplevel_df <- dplyr::tibble(
@@ -116,6 +118,15 @@ convert_vs_to_tm_theme <- function(
 #' @export
 convert_positron_to_tm_theme <- convert_vs_to_tm_theme
 
+#' Map Visual Studio Code colors to TextMate settings
+#'
+#' Missing `caret`, `invisibles` and `lineHighlight` settings are filled from
+#' the foreground or selection color. This function throws an error if
+#' background, foreground or selection is missing.
+#'
+#' @param vs_df Theme tibble from `read_vs_theme()`.
+#' @returns A data frame with columns `tm` and `color`.
+#' @noRd
 tmtheme_settings_df <- function(vs_df) {
   # Map Visual Studio Code colors to TextMate settings.
   maps <- theme_mapping()
@@ -134,7 +145,7 @@ tmtheme_settings_df <- function(vs_df) {
   end <- end[sort(chosen), c("tm", "foreground")]
   names(end) <- c("tm", "color")
 
-  # Require the settings needed to derive the remaining defaults.
+  # Require the settings that have no fallback.
   check_vals <- c("background", "foreground", "selection") %in% end$tm
 
   if (!all(check_vals)) {
@@ -142,10 +153,7 @@ tmtheme_settings_df <- function(vs_df) {
     cli::cli_abort(c(
       "Cannot convert theme because required colors are missing.",
       "x" = "Missing {length(miss)} setting{?s}: {.field {miss}}.",
-      "i" = paste0(
-        "Ensure the input theme provides the required colors ",
-        "or pass overrides."
-      )
+      "i" = "Ensure the input theme provides the required colors."
     ))
   }
 
@@ -170,6 +178,15 @@ tmtheme_settings_df <- function(vs_df) {
   end
 }
 
+#' Prepare token scopes for a TextMate theme
+#'
+#' Selectors containing `*` are removed and `semanticTokenColors` take
+#' precedence. Scopes that share a name and style are combined.
+#'
+#' @param vs_df Theme tibble from `read_vs_theme()`.
+#' @returns A tibble with columns `name`, `scope`, `foreground`, `background`
+#'   and `fontStyle`. If there are no token colors, the empty input rows.
+#' @noRd
 tmtheme_scopes_df <- function(vs_df) {
   tokens_df <- vs_df[grepl("tokenColor", vs_df$section, ignore.case = TRUE), ]
   if (nrow(tokens_df) == 0) {
@@ -193,10 +210,10 @@ tmtheme_scopes_df <- function(vs_df) {
     .direction = "up"
   )
 
-  # Keep one value for each group.
+  # Keep the first row for each scope.
   unique_g <- dplyr::slice_head(filled, n = 1)
 
-  # Sort scopes.
+  # Sort by name and scope.
   unique_g <- dplyr::arrange(
     unique_g,
     dplyr::pick(dplyr::all_of(c("name", "scope")))
@@ -208,7 +225,7 @@ tmtheme_scopes_df <- function(vs_df) {
     c("name", "foreground", "background", "fontStyle")
   )
 
-  # Assign `scope` to avoid a lintr unused-variable warning.
+  # Define `scope` to avoid a "no visible binding" warning in `summarise()`.
   scope <- ""
 
   # Build the final output.
@@ -231,6 +248,13 @@ tmtheme_scopes_df <- function(vs_df) {
   eend
 }
 
+#' Build the TextMate document structure
+#'
+#' @param toplevel_df Data frame of metadata with columns `tm` and `value`.
+#' @param settings_df Data frame from `tmtheme_settings_df()`.
+#' @param scopes_df Data frame from `tmtheme_scopes_df()`.
+#' @returns A nested list ready for `xml2::as_xml_document()`.
+#' @noRd
 build_tmtheme_document <- function(toplevel_df, settings_df, scopes_df) {
   top_list <- plist_entries(toplevel_df, "tm", "value")
   settings_list <- plist_entries(settings_df, "tm", "color")
@@ -252,6 +276,12 @@ build_tmtheme_document <- function(toplevel_df, settings_df, scopes_df) {
   )
 }
 
+#' Convert data frame rows to property list entries
+#'
+#' @param df Data frame.
+#' @param key_col,value_col Names of the key and value columns.
+#' @returns A flat list of alternating `key` and `string` elements.
+#' @noRd
 plist_entries <- function(df, key_col, value_col) {
   entries <- lapply(seq_len(nrow(df)), function(i) {
     plist_key_string(df[[key_col]][i], df[[value_col]][i])
@@ -260,10 +290,20 @@ plist_entries <- function(df, key_col, value_col) {
   unlist(entries, recursive = FALSE)
 }
 
+#' Create a property list key and string pair
+#'
+#' @param key,value Values coerced to character.
+#' @returns A list with elements `key` and `string`.
+#' @noRd
 plist_key_string <- function(key, value) {
   list(key = list(as.character(key)), string = list(as.character(value)))
 }
 
+#' Build one TextMate scope rule
+#'
+#' @param scope_row One row from `tmtheme_scopes_df()`.
+#' @returns A list with a `dict` element, or `NULL` if the row has no style.
+#' @noRd
 tmtheme_scope_item <- function(scope_row) {
   scope_settings <- tmtheme_scope_settings(scope_row)
 
@@ -285,6 +325,12 @@ tmtheme_scope_item <- function(scope_row) {
   )
 }
 
+#' Build the settings of a TextMate scope rule
+#'
+#' @param scope_row One row from `tmtheme_scopes_df()`.
+#' @returns A list of property list entries, or `NULL` if there are no
+#'   settings.
+#' @noRd
 tmtheme_scope_settings <- function(scope_row) {
   settings <- unlist(
     scope_row[c("foreground", "background", "fontStyle")],

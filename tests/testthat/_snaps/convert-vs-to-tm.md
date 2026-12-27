@@ -3,7 +3,7 @@
     Code
       convert_vs_to_tm_theme()
     Condition
-      Error in `read_vs_theme()`:
+      Error in `convert_vs_to_tm_theme()`:
       ! The `path` argument is required.
 
 ---
@@ -11,7 +11,7 @@
     Code
       convert_vs_to_tm_theme("a.txt")
     Condition
-      Error in `read_vs_theme()`:
+      Error in `convert_vs_to_tm_theme()`:
       ! The `path` argument must be a '.json' file, not "txt".
 
 ---
@@ -30,7 +30,7 @@
       Error in `tmtheme_settings_df()`:
       ! Cannot convert theme because required colors are missing.
       x Missing 1 setting: background.
-      i Ensure the input theme provides the required colors or pass overrides.
+      i Ensure the input theme provides the required colors.
 
 # simple themes receive default TextMate metadata
 

@@ -24,17 +24,19 @@ a temporary file created with \code{\link[=tempfile]{tempfile()}}.}
 
 \item{name}{Theme name. If \code{NULL}, the name from the input file is used.}
 
-\item{use_italics}{Logical. Use italics in the resulting theme. Defaults to
-\code{TRUE}, although some themes may look better without italics.}
+\item{use_italics}{Logical. If \code{TRUE} (default), keep the italics that the
+source theme defines for code. If \code{FALSE}, remove them, since some themes
+may look better without italics.}
 
 \item{output_style}{Bracketing and formatting style of the CSS output.
 Possible styles: \code{"nested"}, \code{"expanded"}, \code{"compact"}, and
 \code{"compressed"}.}
 
-\item{force}{Whether to force the operation and overwrite an existing file
-with the same name.\cr Default: \code{FALSE}.}
+\item{force}{Logical. If \code{TRUE}, install the theme and overwrite an installed
+theme with the same name. Defaults to \code{FALSE}.}
 
-\item{apply}{Logical. Apply the theme with \code{\link[rstudioapi:applyTheme]{rstudioapi::applyTheme()}}.}
+\item{apply}{Logical. If \code{TRUE}, install the theme and apply it with
+\code{\link[rstudioapi:applyTheme]{rstudioapi::applyTheme()}}. Defaults to \code{FALSE}.}
 }
 \value{
 A \link[base:character]{character} string containing the path to the \code{.rstheme}
@@ -44,7 +46,7 @@ theme. If \code{apply} is \code{TRUE} and installation does not raise an error, 
 applies the theme to your \strong{RStudio} IDE.
 }
 \description{
-Convert a \code{.tmTheme} or \code{.json} file that defines a \strong{TextMate} or
+Convert a \code{.tmTheme} or \code{.json} file that defines a \strong{TextMate},
 \strong{Visual Studio Code} or \strong{Positron} theme and write the equivalent
 \strong{RStudio} theme file (\code{.rstheme}).
 
