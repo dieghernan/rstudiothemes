@@ -13,8 +13,8 @@ the theme to `.rstheme` before saving it.
 
 [`convert_to_rstudio_theme()`](https://dieghernan.github.io/rstudiothemes/dev/reference/convert_to_rstudio_theme.md)
 delegates this base conversion to
-[`rstudioapi::convertTheme()`](https://rstudio.github.io/rstudioapi/reference/convertTheme.html)
-from **rstudioapi**. **RStudio** performs these steps internally:
+[`rstudioapi::convertTheme()`](https://rstudio.github.io/rstudioapi/reference/convertTheme.html).
+**RStudio** performs these steps internally:
 
 1.  It reads the global **TextMate** settings and supported scopes.
 2.  It inserts the resulting styles into an [**ACE** CSS
@@ -85,7 +85,7 @@ separately. Settings may also affect the generated theme through
 
 When converting from **Visual Studio Code** or **Positron** to
 **TextMate**, the converter uses the available color with the lowest
-`priority` number for each TextMate setting.
+`priority` number for each **TextMate** setting.
 
 | priority | tm | vscode | rstheme |
 |---:|:---|:---|:---|

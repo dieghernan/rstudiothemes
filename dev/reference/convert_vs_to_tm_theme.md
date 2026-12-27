@@ -53,6 +53,11 @@ convert_positron_to_tm_theme(
 A [character](https://rdrr.io/r/base/character.html) string containing
 the path to the `.tmTheme` file written to `outfile`.
 
+## Details
+
+The input theme must provide background, foreground and selection
+colors. Otherwise, this function throws an error.
+
 ## See also
 
 [`read_vs_theme()`](https://dieghernan.github.io/rstudiothemes/dev/reference/read_vs_theme.md)
@@ -91,7 +96,7 @@ readLines(path) |>
 #>     <key>comment</key>
 #>     <string>Generated with rstudiothemes R package</string>
 #>     <key>uuid</key>
-#>     <string>65623931-3630-4063-b063-653630303437</string>
+#>     <string>c5f73a4a-2b48-4150-8125-f810bc8c8e4c</string>
 #>     <key>settings</key>
 #>     <array>
 #>       <dict>

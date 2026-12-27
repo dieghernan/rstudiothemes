@@ -12,7 +12,8 @@ on_rstudio()
 ## Value
 
 A [logical](https://rdrr.io/r/base/logical.html) value, `TRUE` if
-running in **RStudio** and `FALSE` otherwise.
+running in **RStudio** and `FALSE` otherwise. When it returns `FALSE`,
+it also prints a message with the detected GUI.
 
 ## See also
 

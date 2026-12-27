@@ -51,6 +51,11 @@ convert_tm_to_positron_theme(
 A [character](https://rdrr.io/r/base/character.html) string containing
 the path to the `.json` theme file written to `outfile`.
 
+## Details
+
+The theme type is taken from the `semanticClass` value in the input
+file. Themes whose class does not contain `dark` are treated as light.
+
 ## See also
 
 [`read_tm_theme()`](https://dieghernan.github.io/rstudiothemes/dev/reference/read_tm_theme.md)

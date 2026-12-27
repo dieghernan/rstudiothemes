@@ -98,7 +98,7 @@ when called from other IDEs. The exception is
 
 
 <dl><dt id="arg-style">style<a class="anchor" aria-label="anchor" href="#arg-style"></a></dt>
-<dd><p>Theme group: <code>"all"</code>, <code>"dark"</code> or <code>"light"</code>.</p></dd>
+<dd><p>Theme group: <code>"all"</code> (default), <code>"dark"</code> or <code>"light"</code>.</p></dd>
 
 
 <dt id="arg-themes">themes<a class="anchor" aria-label="anchor" href="#arg-themes"></a></dt>
@@ -109,7 +109,8 @@ these themes are used and <code>style</code> is ignored.</p></dd>
 <dt id="arg-destdir">destdir<a class="anchor" aria-label="anchor" href="#arg-destdir"></a></dt>
 <dd><p>Optional directory for <code>.rstheme</code> files. By default, themes
 are installed with <code><a href="https://rstudio.github.io/rstudioapi/reference/addTheme.html" class="external-link">rstudioapi::addTheme()</a></code>. Use this argument to copy
-themes to a non-standard directory instead.</p></dd>
+themes to another directory instead. The directory is created if needed and
+existing files are overwritten.</p></dd>
 
 
 <dt id="arg-list-installed">list_installed<a class="anchor" aria-label="anchor" href="#arg-list-installed"></a></dt>
@@ -119,8 +120,8 @@ package.</p></dd>
 
 
 <dt id="arg-delay">delay<a class="anchor" aria-label="anchor" href="#arg-delay"></a></dt>
-<dd><p>Number of seconds to wait before advancing automatically.
-Set to <code>0</code> to wait for keyboard input after each theme.</p></dd>
+<dd><p>Number of seconds to wait before advancing automatically. If <code>0</code>
+(default), wait for you to type a choice and press Enter after each theme.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -148,7 +149,7 @@ Outside <strong>RStudio</strong>, it returns <code>NULL</code> visibly.</p>
 <ul><li><p><code>install_rstudiothemes()</code> installs bundled themes.</p></li>
 <li><p><code>remove_rstudiothemes()</code> removes installed copies of bundled themes.</p></li>
 <li><p><code>list_rstudiothemes()</code> lists installed or available themes.</p></li>
-<li><p><code>try_rstudiothemes()</code> previews bundled themes.</p></li>
+<li><p><code>try_rstudiothemes()</code> previews installed bundled themes.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="bundled-themes">Bundled themes<a class="anchor" aria-label="anchor" href="#bundled-themes"></a></h2>
@@ -177,7 +178,7 @@ created with <strong>Pandoc</strong> (MIT License).</p></li>
 <li><p>OKSolar Theme by dieghernan (MIT License).</p></li>
 <li><p>One Dark Pro Theme by binaryify (MIT License).</p></li>
 <li><p>Overflow Theme by dieghernan (MIT License).</p></li>
-<li><p>Panda Theme by Panda Theme (no license declared).</p></li>
+<li><p>Panda Syntax Theme by Panda Theme (no license declared).</p></li>
 <li><p>Positron Dark and Light Themes by dieghernan, inspired by the <strong>Positron IDE</strong>
 (MIT License).</p></li>
 <li><p>Selenized Themes by dieghernan (MIT License).</p></li>

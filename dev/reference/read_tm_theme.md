@@ -18,7 +18,15 @@ read_tm_theme(path)
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-containing the theme metadata, color settings and token scopes.
+containing the theme metadata, color settings and token scopes. Its main
+columns are `section`, `name`, `scope`, `value`, `foreground`,
+`background` and `fontStyle`.
+
+## Details
+
+The file must define the `background`, `caret`, `foreground`,
+`invisibles`, `lineHighlight` and `selection` settings. Otherwise, this
+function throws an error.
 
 ## See also
 
@@ -63,7 +71,7 @@ read_tm_theme(the_theme)
 #>  3 highlevel colorSpaceName    NA    sRGB        NA         NA         NA       
 #>  4 highlevel semanticClass     NA    theme.dark… NA         NA         NA       
 #>  5 highlevel comment           NA    Generated … NA         NA         NA       
-#>  6 highlevel uuid              NA    39376365-3… NA         NA         NA       
+#>  6 highlevel uuid              NA    1732e816-a… NA         NA         NA       
 #>  7 colors    background        NA    NA          #1A1B26    NA         NA       
 #>  8 colors    foreground        NA    NA          #A9B1D6    NA         NA       
 #>  9 colors    selection         NA    NA          #515C7E4D  NA         NA       

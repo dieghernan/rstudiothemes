@@ -59,8 +59,8 @@ generate_uuid()
 hint <- "something as seed"
 
 generate_uuid(hint)
-#> [1] "736f6d65-7468-496e-a720-617320736565"
+#> [1] "20a1ef59-274a-4453-9c40-93aed9f5c20f"
 
 generate_uuid(hint)
-#> [1] "736f6d65-7468-496e-a720-617320736565"
+#> [1] "20a1ef59-274a-4453-9c40-93aed9f5c20f"
 ```

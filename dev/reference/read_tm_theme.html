@@ -79,7 +79,14 @@ theme.</p>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> containing the theme metadata, color settings
-and token scopes.</p>
+and token scopes. Its main columns are <code>section</code>, <code>name</code>, <code>scope</code>, <code>value</code>,
+<code>foreground</code>, <code>background</code> and <code>fontStyle</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The file must define the <code>background</code>, <code>caret</code>, <code>foreground</code>, <code>invisibles</code>,
+<code>lineHighlight</code> and <code>selection</code> settings. Otherwise, this function throws an
+error.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -121,7 +128,7 @@ convert <strong>TextMate</strong> themes.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> highlevel colorSpaceName    <span style="color: #BB0000;">NA</span>    sRGB        <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> highlevel semanticClass     <span style="color: #BB0000;">NA</span>    theme.dark… <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> highlevel comment           <span style="color: #BB0000;">NA</span>    Generated … <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> highlevel uuid              <span style="color: #BB0000;">NA</span>    39376365-3… <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> highlevel uuid              <span style="color: #BB0000;">NA</span>    1732e816-a… <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> colors    background        <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>          #1A1B26    <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> colors    foreground        <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>          #A9B1D6    <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> colors    selection         <span style="color: #BB0000;">NA</span>    <span style="color: #BB0000;">NA</span>          #515C7E4D  <span style="color: #BB0000;">NA</span>         <span style="color: #BB0000;">NA</span>       </span>

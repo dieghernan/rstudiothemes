@@ -30,7 +30,7 @@ try_rstudiothemes(style = c("all", "dark", "light"), themes = NULL, delay = 0)
 
 - style:
 
-  Theme group: `"all"`, `"dark"` or `"light"`.
+  Theme group: `"all"` (default), `"dark"` or `"light"`.
 
 - themes:
 
@@ -42,7 +42,8 @@ try_rstudiothemes(style = c("all", "dark", "light"), themes = NULL, delay = 0)
   Optional directory for `.rstheme` files. By default, themes are
   installed with
   [`rstudioapi::addTheme()`](https://rstudio.github.io/rstudioapi/reference/addTheme.html).
-  Use this argument to copy themes to a non-standard directory instead.
+  Use this argument to copy themes to another directory instead. The
+  directory is created if needed and existing files are overwritten.
 
 - list_installed:
 
@@ -52,8 +53,9 @@ try_rstudiothemes(style = c("all", "dark", "light"), themes = NULL, delay = 0)
 
 - delay:
 
-  Number of seconds to wait before advancing automatically. Set to `0`
-  to wait for keyboard input after each theme.
+  Number of seconds to wait before advancing automatically. If `0`
+  (default), wait for you to type a choice and press Enter after each
+  theme.
 
 ## Value
 
@@ -87,7 +89,7 @@ it returns `NULL` visibly.
 
 - `list_rstudiothemes()` lists installed or available themes.
 
-- `try_rstudiothemes()` previews bundled themes.
+- `try_rstudiothemes()` previews installed bundled themes.
 
 ## Bundled themes
 
@@ -136,7 +138,7 @@ includes **RStudio** themes based on the following editor themes:
 
 - Overflow Theme by dieghernan (MIT License).
 
-- Panda Theme by Panda Theme (no license declared).
+- Panda Syntax Theme by Panda Theme (no license declared).
 
 - Positron Dark and Light Themes by dieghernan, inspired by the
   **Positron IDE** (MIT License).

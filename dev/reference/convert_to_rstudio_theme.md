@@ -1,6 +1,6 @@
 # Convert a theme file to **RStudio**
 
-Convert a `.tmTheme` or `.json` file that defines a **TextMate** or
+Convert a `.tmTheme` or `.json` file that defines a **TextMate**,
 **Visual Studio Code** or **Positron** theme and write the equivalent
 **RStudio** theme file (`.rstheme`).
 
@@ -43,8 +43,9 @@ convert_to_rstudio_theme(
 
 - use_italics:
 
-  Logical. Use italics in the resulting theme. Defaults to `TRUE`,
-  although some themes may look better without italics.
+  Logical. If `TRUE` (default), keep the italics that the source theme
+  defines for code. If `FALSE`, remove them, since some themes may look
+  better without italics.
 
 - output_style:
 
@@ -53,14 +54,14 @@ convert_to_rstudio_theme(
 
 - force:
 
-  Whether to force the operation and overwrite an existing file with the
-  same name.  
-  Default: `FALSE`.
+  Logical. If `TRUE`, install the theme and overwrite an installed theme
+  with the same name. Defaults to `FALSE`.
 
 - apply:
 
-  Logical. Apply the theme with
+  Logical. If `TRUE`, install the theme and apply it with
   [`rstudioapi::applyTheme()`](https://rstudio.github.io/rstudioapi/reference/applyTheme.html).
+  Defaults to `FALSE`.
 
 ## Value
 

@@ -23,7 +23,9 @@ read_positron_theme(path)
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-containing the theme metadata, color settings and token scopes.
+containing the theme metadata, color settings and token scopes. Its main
+columns are `section`, `name`, `scope`, `value`, `foreground`,
+`background` and `fontStyle`.
 
 ## See also
 

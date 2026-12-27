@@ -39,7 +39,7 @@ to install them in your **RStudio** IDE:
 
 rstudiothemes::install_rstudiothemes()
 
-#> ✔ Installed 40 themes
+#> ✔ Installed 40 themes.
 #> ℹ Use `rstudiothemes::list_rstudiothemes()` to list installed themes.
 #> ℹ Use `rstudiothemes::try_rstudiothemes()` to preview installed themes.
 

@@ -18,7 +18,7 @@ To install all bundled **RStudio** themes:
 
 install_rstudiothemes()
 
-#> ✔ Installed 40 themes
+#> ✔ Installed 40 themes.
 #> ℹ Use `rstudiothemes::list_rstudiothemes()` to list installed themes.
 #> ℹ Use `rstudiothemes::try_rstudiothemes()` to preview installed themes.
 ```
@@ -65,7 +65,7 @@ try_rstudiothemes()
 ```
 
 Set `style` to `"dark"` or `"light"` to filter the preview. During the
-preview, press `k` to keep the current theme.
+preview, type `k` and press Enter to keep the current theme.
 
 ## Apply a theme
 
@@ -100,15 +100,17 @@ convert_to_rstudio_theme(
 )
 ```
 
-This function writes the `.rstheme` file, installs it and applies it
-when `apply = TRUE`.
+This function writes the `.rstheme` file. It also installs the theme
+when `force = TRUE` or `apply = TRUE`, and applies it when
+`apply = TRUE`.
 
 ## Workflow example: from Visual Studio Code or Positron to RStudio
 
 - Choose a `.json` theme file from **Visual Studio Code** or
   **Positron**.
 - Convert and install it with
-  [`convert_to_rstudio_theme()`](https://dieghernan.github.io/rstudiothemes/dev/reference/convert_to_rstudio_theme.md).
+  [`convert_to_rstudio_theme()`](https://dieghernan.github.io/rstudiothemes/dev/reference/convert_to_rstudio_theme.md)
+  and `force = TRUE`.
 - Apply it with
   [`rstudioapi::applyTheme()`](https://rstudio.github.io/rstudioapi/reference/applyTheme.html)
   or the **RStudio** interface.

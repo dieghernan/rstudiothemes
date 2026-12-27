@@ -57,14 +57,18 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="rstudiothemes-development-version">rstudiothemes (development version)<a class="anchor" aria-label="anchor" href="#rstudiothemes-development-version"></a></h2>
-<ul><li>Regenerated the bundled themes on November 20, 2026, using <strong>RStudio</strong> 2026.11.0+203.</li>
+<ul><li>Regenerated the bundled themes on December 27, 2026, using <strong>RStudio</strong> 2026.11.0+203.</li>
+<li>Added <code>"Bootstrap Light"</code> and <code>"Bootstrap Dark"</code> by Bootstrap.</li>
 <li>
-<code><a href="../reference/convert_vs_to_tm_theme.html">convert_vs_to_tm_theme()</a></code> and <code><a href="../reference/convert_vs_to_tm_theme.html">convert_positron_to_tm_theme()</a></code> now select TextMate colors according to the mapping priorities and use the next available color when the preferred one is missing.</li>
+<code><a href="../reference/convert_to_rstudio_theme.html">convert_to_rstudio_theme()</a></code> now removes all italics that the source theme defines for code when <code>use_italics = FALSE</code>, including those added by the <strong>RStudio</strong> converter.</li>
+<li>
+<code><a href="../reference/convert_vs_to_tm_theme.html">convert_vs_to_tm_theme()</a></code> and <code><a href="../reference/convert_vs_to_tm_theme.html">convert_positron_to_tm_theme()</a></code> now select <strong>TextMate</strong> colors according to the mapping priorities and use the next available color when the preferred one is missing. Themes read from a URL now get a UUID based on the file contents instead of sharing the same one.</li>
+<li>
+<code><a href="../reference/generate_uuid.html">generate_uuid()</a></code> now uses the whole <code>hint</code>, so hints with the same first 16 bytes no longer produce the same UUID. UUIDs generated from a <code>hint</code> differ from those of previous versions.</li>
 <li>
 <code><a href="../reference/rstudiothemes-actions.html">install_rstudiothemes()</a></code> now reports file copies when <code>destdir</code> is supplied.</li>
 <li>
-<code><a href="../reference/rstudiothemes-actions.html">try_rstudiothemes()</a></code> shows keyboard instructions only when the preview waits for input.</li>
-<li>Added <code>"Bootstrap Light"</code> and <code>"Bootstrap Dark"</code> by Bootstrap.</li>
+<code><a href="../reference/rstudiothemes-actions.html">try_rstudiothemes()</a></code> now shows keyboard instructions only when the preview waits for input.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="rstudiothemes-120">rstudiothemes 1.2.0<a class="anchor" aria-label="anchor" href="#rstudiothemes-120"></a></h2><p class="text-muted">CRAN release: 2026-08-28</p>
@@ -97,7 +101,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.0" id="rstudiothemes-110">rstudiothemes 1.1.0<a class="anchor" aria-label="anchor" href="#rstudiothemes-110"></a></h2><p class="text-muted">CRAN release: 2026-04-07</p>
 <ul><li>Added a <strong>Shiny</strong> app for online theme conversion: <a href="https://dieghernan-themeconverter.share.connect.posit.cloud/" class="external-link uri">https://dieghernan-themeconverter.share.connect.posit.cloud/</a>.</li>
-<li>Added <code>"Positron Dark"</code> and <code>"Positron Light"</code> by <strong>Positron</strong>.</li>
+<li>Added <code>"Positron Dark"</code> and <code>"Positron Light"</code>, inspired by the <strong>Positron</strong> IDE.</li>
 <li>Added <code>"VSCode Dark"</code> and <code>"VSCode Light"</code> by <strong>Visual Studio Code</strong>.</li>
 <li>Improved JSON parsing by removing invalid trailing commas before <code>}</code> or <code>]</code>, a common pattern in <strong>Visual Studio Code</strong> themes.</li>
 <li>

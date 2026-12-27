@@ -112,7 +112,7 @@
 <section class="level2"><h2 id="rstudio-theme-generation">RStudio theme generation<a class="anchor" aria-label="anchor" href="#rstudio-theme-generation"></a>
 </h2>
 <p>An <strong>RStudio</strong> <code>.rstheme</code> file is CSS, but converting a <strong>TextMate</strong> <code>.tmTheme</code> file does not consist of mapping every setting directly to a CSS selector. When <strong>RStudio</strong> imports a <code>.tmTheme</code> file, it converts the theme to <code>.rstheme</code> before saving it.</p>
-<p><code><a href="../reference/convert_to_rstudio_theme.html">convert_to_rstudio_theme()</a></code> delegates this base conversion to <code><a href="https://rstudio.github.io/rstudioapi/reference/convertTheme.html" class="external-link">rstudioapi::convertTheme()</a></code> from <strong>rstudioapi</strong>. <strong>RStudio</strong> performs these steps internally:</p>
+<p><code><a href="../reference/convert_to_rstudio_theme.html">convert_to_rstudio_theme()</a></code> delegates this base conversion to <code><a href="https://rstudio.github.io/rstudioapi/reference/convertTheme.html" class="external-link">rstudioapi::convertTheme()</a></code>. <strong>RStudio</strong> performs these steps internally:</p>
 <ol type="1">
 <li>It reads the global <strong>TextMate</strong> settings and supported scopes.</li>
 <li>It inserts the resulting styles into an <a href="https://github.com/rstudio/rstudio/blob/main/src/cpp/session/resources/templates/ace_theme_template.css" class="external-link"><strong>ACE</strong> CSS template</a>.</li>
@@ -209,7 +209,7 @@
 <strong>RStudio</strong> conversion internals: <a href="https://github.com/rstudio/rstudio/blob/main/src/cpp/session/resources/templates/ace_theme_template.css" class="external-link"><code>ace_theme_template.css</code></a>, <a href="https://github.com/rstudio/rstudio/blob/main/src/cpp/session/modules/SessionThemes.R" class="external-link"><code>SessionThemes.R</code></a> and <a href="https://github.com/rstudio/rstudio/blob/main/src/cpp/session/resources/themes/compile-themes.R" class="external-link"><code>compile-themes.R</code></a>.</li>
 </ul></section><section class="level2"><h2 id="color-mapping">Color mapping<a class="anchor" aria-label="anchor" href="#color-mapping"></a>
 </h2>
-<p>When converting from <strong>Visual Studio Code</strong> or <strong>Positron</strong> to <strong>TextMate</strong>, the converter uses the available color with the lowest <code>priority</code> number for each TextMate setting.</p>
+<p>When converting from <strong>Visual Studio Code</strong> or <strong>Positron</strong> to <strong>TextMate</strong>, the converter uses the available color with the lowest <code>priority</code> number for each <strong>TextMate</strong> setting.</p>
 <div id="tbl-map" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><div aria-describedby="tbl-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
