@@ -132,8 +132,8 @@ NULL
 #' visibly.
 #'
 #' @rdname rstudiothemes-actions
-#' @export
 #' @encoding UTF-8
+#' @export
 install_rstudiothemes <- function(
   style = c("all", "dark", "light"),
   themes = NULL,

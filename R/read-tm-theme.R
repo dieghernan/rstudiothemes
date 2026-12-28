@@ -19,8 +19,8 @@
 #' @seealso [convert_tm_to_vs_theme()] and [convert_to_rstudio_theme()] to
 #'   convert **TextMate** themes.
 #' @family readers
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' the_theme <- system.file("ext/test-color-theme.json",

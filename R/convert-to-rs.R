@@ -60,8 +60,8 @@
 #' - [rstudioapi::addTheme()] and [rstudioapi::applyTheme()] to install or apply
 #'   an **RStudio** theme directly.
 #' @family converters
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' if (on_rstudio() && interactive()) {

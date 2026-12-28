@@ -10,8 +10,8 @@
 #' detected GUI.
 #'
 #' @family helpers
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' on_rstudio()

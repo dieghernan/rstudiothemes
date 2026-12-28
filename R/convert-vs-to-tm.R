@@ -24,8 +24,8 @@
 #'   to inspect the converted theme.
 #' @family converters
 #' @rdname convert_vs_to_tm_theme
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' vstheme <- system.file("ext/test-simple-color-theme.json",

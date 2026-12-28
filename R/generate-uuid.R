@@ -23,8 +23,8 @@
 #' <https://www.rfc-editor.org/info/rfc9562>.
 #'
 #' @family helpers
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' # Random UUID.

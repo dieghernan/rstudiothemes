@@ -13,8 +13,8 @@
 #'   convert **Visual Studio Code** or **Positron** themes.
 #' @family readers
 #' @rdname read_vs_theme
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' vstheme <- system.file("ext/test-color-theme.json",

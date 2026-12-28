@@ -21,8 +21,8 @@
 #'   to inspect the converted theme.
 #' @family converters
 #' @rdname convert_tm_to_vs_theme
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' tmtheme <- system.file("ext/test.tmTheme",

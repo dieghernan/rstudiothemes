@@ -1,7 +1,7 @@
 # rstudiothemes (development version)
 
 - Regenerated the bundled themes on December 27, 2026, using **RStudio** 2026.11.0+203.
-- Added `"Bootstrap Light"` and `"Bootstrap Dark"` by Bootstrap.
+- Added `"Bootstrap Light"` and `"Bootstrap Dark"` by **Bootstrap**.
 - `convert_to_rstudio_theme()` now removes all italics that the source theme defines for code when `use_italics = FALSE`, including those added by the **RStudio** converter.
 - `convert_vs_to_tm_theme()` and `convert_positron_to_tm_theme()` now select **TextMate** colors according to the mapping priorities and use the next available color when the preferred one is missing. Themes read from a URL now get a UUID based on the file contents instead of sharing the same one.
 - `generate_uuid()` now uses the whole `hint`, so hints with the same first 16 bytes no longer produce the same UUID. UUIDs generated from a `hint` differ from those of previous versions.
