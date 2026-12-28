@@ -3,7 +3,7 @@
 Before filing an issue, prepare a minimal reproducible example and check
 the available support channels.
 
-## Make a **reprex**
+## Make a reprex
 
 Start by creating a minimal **repr**oducible **ex**ample with the
 [**reprex**](https://reprex.tidyverse.org/) package. For more guidance,
@@ -14,9 +14,9 @@ see [Get help!](https://www.tidyverse.org/help/).
 With your **reprex** ready, decide [where to
 ask](https://www.tidyverse.org/help/#where-to-ask).
 
-- For questions, start with [Posit Community](https://forum.posit.co/)
-  or [Stack Overflow](https://stackoverflow.com/), where more people can
-  help.
+- For questions, start with [**Posit
+  Community**](https://forum.posit.co/) or [**Stack
+  Overflow**](https://stackoverflow.com/), where more people can help.
 - For bugs, [file an
   issue](https://github.com/dieghernan/rstudiothemes/issues/new).
 - If you are unsure, ask the community. If your problem is a bug or

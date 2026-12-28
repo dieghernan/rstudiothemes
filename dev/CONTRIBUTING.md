@@ -8,12 +8,13 @@ submitting a substantial contribution.
 ## Fixing typos
 
 You can fix typos, spelling mistakes or grammatical errors in the
-documentation directly in the GitHub web interface, as long as you make
-the changes in the *source* file. This generally means editing
+documentation directly in the **GitHub** web interface, as long as you
+make the changes in the *source* file. This generally means editing
 [**roxygen2**
 comments](https://roxygen2.r-lib.org/articles/roxygen2.html) in an `.R`
 file, not an `.Rd` file. You can find the `.R` file that generates the
-`.Rd` file by reading the comment in the first line.
+`.Rd` file by reading the “Please edit documentation in” comment on the
+second line.
 
 ## Bigger changes
 
@@ -35,13 +36,13 @@ for more advice.
   then make sure the package passes `R CMD check` by running
   `devtools::check()`. If `R CMD check` does not pass cleanly, ask for
   help before continuing.
-- Create a Git branch for your pull request (PR). Use
+- Create a **Git** branch for your pull request (PR). Use
   `usethis::pr_init("brief-description-of-change")`.
-- Make your changes, commit them to Git, then create a PR by running
+- Make your changes, commit them to **Git**, then create a PR by running
   `usethis::pr_push()` and following the prompts in your browser. The PR
   title should briefly describe the change. The PR body should contain
-  `Fixes #issue-number`.
-- For user-facing changes, add a bullet under the first heading of
+  `Fixes #issue-number` when the PR closes an issue.
+- For user-facing changes, add a bullet to the development section of
   `NEWS.md`. Put bullets that do not mention a function first, then
   order the rest alphabetically by function name. Follow the style at
   <https://style.tidyverse.org/news.html>.
@@ -53,14 +54,14 @@ for more advice.
   [**Air**](https://posit-dev.github.io/air/) to apply this style, but
   do not restyle code unrelated to your PR.
 - We use [**roxygen2**](https://cran.r-project.org/package=roxygen2)
-  with [Markdown
-  syntax](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html)
-  for documentation.
+  with [**Markdown**
+  syntax](https://roxygen2.r-lib.org/articles/rd-formatting.html) for
+  documentation.
 - We use [**testthat**](https://cran.r-project.org/package=testthat) for
   unit tests. Contributions that include test cases are easier to
   accept.
 
-## Code of Conduct
+## Code of conduct
 
 Please note that the **rstudiothemes** project is released with a
 [Contributor Code of

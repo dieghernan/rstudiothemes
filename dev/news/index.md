@@ -4,7 +4,7 @@
 
 - Regenerated the bundled themes on December 27, 2026, using **RStudio**
   2026.11.0+203.
-- Added `"Bootstrap Light"` and `"Bootstrap Dark"` by Bootstrap.
+- Added `"Bootstrap Light"` and `"Bootstrap Dark"` by **Bootstrap**.
 - [`convert_to_rstudio_theme()`](https://dieghernan.github.io/rstudiothemes/dev/reference/convert_to_rstudio_theme.md)
   now removes all italics that the source theme defines for code when
   `use_italics = FALSE`, including those added by the **RStudio**
