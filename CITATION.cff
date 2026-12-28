@@ -48,13 +48,14 @@ contact:
   email: diego.hernangomezherrero@gmail.com
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
+- cran
+- positron-themes
+- r
 - r-package
+- rstats
 - rstudio-themes
 - textmate-themes
 - vscode-themes
-- positron-themes
-- cran
-- cran-r
 references:
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'

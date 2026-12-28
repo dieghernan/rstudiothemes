@@ -46,5 +46,5 @@ Config/testthat/edition: 3
 Config/testthat/parallel: true
 Copyright: See file inst/COPYRIGHTS.
 Encoding: UTF-8
-X-schema.org-keywords: r-package, rstudio-themes, textmate-themes,
-    vscode-themes, positron-themes, cran, cran-r
+X-schema.org-keywords: cran, positron-themes, r, r-package, rstats,
+    rstudio-themes, textmate-themes, vscode-themes

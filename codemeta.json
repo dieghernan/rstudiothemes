@@ -225,7 +225,7 @@
     },
     "SystemRequirements": null
   },
-  "keywords": ["r-package", "rstudio-themes", "textmate-themes", "vscode-themes", "positron-themes", "cran", "cran-r"],
+  "keywords": ["cran", "positron-themes", "r", "r-package", "rstats", "rstudio-themes", "textmate-themes", "vscode-themes"],
   "fileSize": "2739.593KB",
   "citation": [
     {
