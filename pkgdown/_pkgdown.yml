@@ -1,8 +1,10 @@
 url: https://dieghernan.github.io/rstudiothemes
 
-figures:
-  dpi: 300
-  fig.retina: 2
+development:
+  mode: auto
+
+repo:
+  branch: main
 
 template:
   bootstrap: 5
@@ -18,11 +20,9 @@ template:
       <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention" />
       <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8"></script>
 
-development:
-  mode: auto
-
-repo:
-  branch: main
+figures:
+  dpi: 300
+  fig.retina: 2
 
 navbar:
   structure:
@@ -42,6 +42,10 @@ home:
   description: >
     Create, convert and install custom RStudio editor themes from Visual Studio
     Code, Positron and TextMate theme files.
+
+authors:
+  Diego Hernangómez:
+    href: 'https://dieghernan.github.io/'
 
 reference:
 - title: Convert theme files
@@ -78,10 +82,6 @@ reference:
   desc: Package overview, authors and links.
 - contents:
   - rstudiothemes-package
-
-authors:
-  Diego Hernangómez:
-    href: 'https://dieghernan.github.io/'
 
 articles:
 - title: Explore themes
